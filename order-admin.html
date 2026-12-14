@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إدارة طلبات الشراء | Lulu Fashion</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #07282c;
+      --bg-card: #0c383d;
+      --gold: #d4af37;
+      --text-light: #f4f6f6;
+      --text-muted: #b0c4c7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+    body { background: var(--bg-dark); color: var(--text-light); }
+    nav {
+      background: rgba(5, 30, 33, 0.95);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+      padding: 15px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { color: var(--gold); font-size: 1.3rem; font-weight: 800; text-decoration: none; }
+    .btn-gold { background: var(--gold); color: #052023; border: none; padding: 8px 16px; border-radius: 8px; font-weight: 700; cursor: pointer; }
+    .btn-danger { background: #c0392b; color: #fff; border: none; padding: 5px 10px; border-radius: 6px; cursor: pointer; }
+
+    /* Login Box */
+    .login-box {
+      max-width: 400px;
+      margin: 80px auto;
+      background: var(--bg-card);
+      padding: 30px;
+      border-radius: 15px;
+      border: 1px solid var(--gold);
+      text-align: center;
+    }
+    .login-box input {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: 1px solid #2b5c62;
+      background: #062124;
+      color: #fff;
+    }
+
+    /* Dashboard */
+    .dashboard { max-width: 1250px; margin: 30px auto; padding: 0 20px; display: none; }
+    .header-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px; }
+    h1 { color: var(--gold); font-size: 1.6rem; }
+
+    .table-wrap { overflow-x: auto; background: var(--bg-card); border-radius: 12px; border: 1px solid rgba(212, 175, 55, 0.25); }
+    table { width: 100%; border-collapse: collapse; min-width: 900px; }
+    th, td { padding: 14px 12px; text-align: right; border-bottom: 1px solid rgba(255,255,255,0.08); font-size: 0.92rem; }
+    th { background: #051e21; color: var(--gold); }
+    select.status-select {
+      background: #062124;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: 5px 8px;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="brand">Lulu Fashion - لوحة الأدمن</a>
+    <div>
+      <a href="index.html" style="color:#fff; text-decoration:none; margin-left:15px;">الموقع الرئيسي</a>
+      <button id="logoutBtn" class="btn-gold" style="display:none;" onclick="logout()">تسجيل خروج</button>
+    </div>
+  </nav>
+
+  <!-- شاشة تسجيل الدخول -->
+  <div class="login-box" id="loginSection">
+    <h2 style="color:var(--gold); margin-bottom:15px;">دخول الإدارة فقط</h2>
+    <input type="email" id="adminEmail" placeholder="البريد الإلكتروني للأدمن">
+    <input type="password" id="adminPass" placeholder="كلمة المرور">
+    <button class="btn-gold" style="width:100%; margin-top:10px;" onclick="login()">دخول</button>
+    <p id="loginError" style="color:#ff6b6b; margin-top:10px; font-size:0.9rem;"></p>
+  </div>
+
+  <!-- جدول الطلبات -->
+  <div class="dashboard" id="dashboardSection">
+    <div class="header-bar">
+      <h1>طلبات الشراء الواردة (<span id="ordersCount">0</span>)</h1>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>التاريخ</th>
+            <th>اسم العميل</th>
+            <th>الموبايل</th>
+            <th>العنوان</th>
+            <th>القسم والموديل</th>
+            <th>المقاس واللون</th>
+            <th>ملاحظات</th>
+            <th>الحالة</th>
+            <th>إجراء</th>
+          </tr>
+        </thead>
+        <tbody id="ordersTableBody">
+          <tr><td colspan="9" style="text-align:center;">جاري تحميل الطلبات...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+    import { getFirestore, collection, query, orderBy, onSnapshot, doc, updateDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCVWpYpvVQl3LK7a9iO4MKd39gOlv4TOq4",
+      authDomain: "lulu-fashion-c9212.firebaseapp.com",
+      projectId: "lulu-fashion-c9212",
+      storageBucket: "lulu-fashion-c9212.appspot.com",
+      messagingSenderId: "868027855676",
+  appId: "1:868027855676:web:b5c7fe99421ca875282439"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        document.getElementById('loginSection').style.display = 'none';
+        document.getElementById('dashboardSection').style.display = 'block';
+        document.getElementById('logoutBtn').style.display = 'inline-block';
+        loadOrders();
+      } else {
+        document.getElementById('loginSection').style.display = 'block';
+        document.getElementById('dashboardSection').style.display = 'none';
+        document.getElementById('logoutBtn').style.display = 'none';
+      }
+    });
+
+    window.login = async () => {
+      const email = document.getElementById('adminEmail').value;
+      const pass = document.getElementById('adminPass').value;
+      try {
+        await signInWithEmailAndPassword(auth, email, pass);
+      } catch (err) {
+        document.getElementById('loginError').innerText = "بيانات الدخول غير صحيحة";
+      }
+    };
+
+    window.logout = () => signOut(auth);
+
+    function loadOrders() {
+      const q = query(collection(db, "orders"), orderBy("createdAt", "desc"));
+      onSnapshot(q, (snapshot) => {
+        const tbody = document.getElementById('ordersTableBody');
+        document.getElementById('ordersCount').innerText = snapshot.size;
+        tbody.innerHTML = "";
+
+        if (snapshot.empty) {
+          tbody.innerHTML = `<tr><td colspan="9" style="text-align:center;">لا توجد طلبات مسجلة حتى الآن.</td></tr>`;
+          return;
+        }
+
+        snapshot.forEach((docSnap) => {
+          const data = docSnap.data();
+          const dateStr = data.createdAt ? data.createdAt.toDate().toLocaleDateString('ar-EG') : 'الآن';
+          
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td>${dateStr}</td>
+            <td><strong>${data.customerName}</strong></td>
+            <td><a href="https://wa.me/2${data.phone}" target="_blank" style="color:#25D366;">${data.phone}</a></td>
+            <td>${data.address}</td>
+            <td>${data.category}<br><small style="color:var(--gold)">${data.productName}</small></td>
+            <td>${data.size}<br><small>${data.colorQty}</small></td>
+            <td>${data.notes}</td>
+            <td>
+              <select class="status-select" onchange="updateStatus('${docSnap.id}', this.value)">
+                <option value="جديد" ${data.status === 'جديد' ? 'selected' : ''}>جديد</option>
+                <option value="جاري التنفيذ" ${data.status === 'جاري التنفيذ' ? 'selected' : ''}>جاري التنفيذ</option>
+                <option value="تم التسليم" ${data.status === 'تم التسليم' ? 'selected' : ''}>تم التسليم</option>
+                <option value="ملغي" ${data.status === 'ملغي' ? 'selected' : ''}>ملغي</option>
+              </select>
+            </td>
+            <td><button class="btn-danger" onclick="deleteOrder('${docSnap.id}')">حذف</button></td>
+          `;
+          tbody.appendChild(tr);
+        });
+      });
+    }
+
+    window.updateStatus = async (id, newStatus) => {
+      await updateDoc(doc(db, "orders", id), { status: newStatus });
+    };
+
+    window.deleteOrder = async (id) => {
+      if (confirm("هل أنت متأكد من حذف هذا الطلب نهائياً؟")) {
+        await deleteDoc(doc(db, "orders", id));
+      }
+    };
+  </script>
+</body>
+</html>
