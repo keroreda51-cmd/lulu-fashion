@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تسجيل طلب شراء | Lulu Fashion</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #07282c;
+      --bg-card: #0c383d;
+      --gold: #d4af37;
+      --text-light: #f4f6f6;
+      --text-muted: #b0c4c7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+    body { background: var(--bg-dark); color: var(--text-light); }
+    nav {
+      background: rgba(5, 30, 33, 0.95);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+      padding: 15px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { color: var(--gold); font-size: 1.4rem; font-weight: 800; text-decoration: none; }
+    .nav-links a { color: var(--text-light); text-decoration: none; margin-right: 15px; font-weight: 600; }
+
+    .container { max-width: 650px; margin: 40px auto; padding: 0 20px; }
+    .form-box {
+      background: var(--bg-card);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 16px;
+      padding: 30px;
+    }
+    h1 { color: var(--gold); text-align: center; margin-bottom: 10px; font-size: 1.8rem; }
+    p.sub { text-align: center; color: var(--text-muted); margin-bottom: 25px; font-size: 0.95rem; }
+
+    .form-group { margin-bottom: 18px; }
+    label { display: block; margin-bottom: 6px; color: var(--gold); font-weight: 600; font-size: 0.95rem; }
+    input, select, textarea {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      background: #062124;
+      color: #fff;
+      font-size: 1rem;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--gold); }
+
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+    @media (max-width: 500px) { .row { grid-template-columns: 1fr; } }
+
+    .actions { display: flex; flex-direction: column; gap: 12px; margin-top: 25px; }
+    .btn-wa {
+      background: #25D366;
+      color: #fff;
+      border: none;
+      padding: 14px;
+      border-radius: 10px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-fb {
+      background: #1877F2;
+      color: #fff;
+      border: none;
+      padding: 14px;
+      border-radius: 10px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-wa:hover, .btn-fb:hover { opacity: 0.92; }
+    .note { font-size: 0.85rem; color: var(--text-muted); text-align: center; margin-top: 12px; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="brand">Lulu Fashion</a>
+    <div class="nav-links">
+      <a href="index.html">العودة للرئيسية</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="form-box">
+      <h1>تسجيل طلب شراء جديد</h1>
+      <p class="sub">املأ بياناتك وتفاصيل القطعة المطلوبة وسيتم تسجيل طلبك وتحويلك للشات مباشرة</p>
+
+      <form id="orderForm">
+        <div class="row">
+          <div class="form-group">
+            <label>الاسم بالكامل *</label>
+            <input type="text" id="custName" required placeholder="مثال: سارة أحمد">
+          </div>
+          <div class="form-group">
+            <label>رقم الموبايل (واتساب) *</label>
+            <input type="tel" id="custPhone" required placeholder="01xxxxxxxxx">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>العنوان بالتفصيل (المحافظة / المنطقة) *</label>
+          <input type="text" id="custAddress" required placeholder="مثال: المنيا - شارع...">
+        </div>
+
+        <div class="row">
+          <div class="form-group">
+            <label>القسم المطلوب *</label>
+            <select id="category" required>
+              <option value="فساتين سواريه">فساتين سواريه</option>
+              <option value="ملابس أطفال">ملابس أطفال</option>
+              <option value="تيشيرتات وبناطيل">تيشيرتات وبناطيل</option>
+              <option value="ملايات سرير">ملايات سرير</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>اسم الموديل أو القطعة</label>
+            <input type="text" id="productName" placeholder="مثال: فستان 2027 أو تفصيل خاص">
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="form-group">
+            <label>المقاس (أو مقاس السرير)</label>
+            <input type="text" id="size" placeholder="مثال: L / XL / سرير كبير 160سم">
+          </div>
+          <div class="form-group">
+            <label>الكمية واللون المطلوب</label>
+            <input type="text" id="colorQty" placeholder="مثال: قطعة واحدة - لون كشمير">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>ملاحظات إضافية</label>
+          <textarea id="notes" rows="3" placeholder="أي تفاصيل إضافية عن القماش أو المقاسات..."></textarea>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn-wa" onclick="submitOrder('whatsapp')">
+            تسجيل الطلب وإرساله عبر واتساب
+          </button>
+          <button type="button" class="btn-fb" onclick="submitOrder('facebook')">
+            تسجيل الطلب وإرساله عبر فيسبوك ماسنجر
+          </button>
+        </div>
+        <p class="note">ملاحظة: عند الضغط على فيسبوك ماسنجر، يتم نسخ تفاصيل الطلب تلقائياً لتتمكن من لصقها (Paste) في الشات مباشرة.</p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Firebase SDK -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+    // ضع هنا إعدادات مشروعك lulu-fashion-c9212 من لوحة Firebase
+     const firebaseConfig = {
+      apiKey: "AIzaSyCVWpYpvVQl3LK7a9iO4MKd39gOlv4TOq4",
+      authDomain: "lulu-fashion-c9212.firebaseapp.com",
+      projectId: "lulu-fashion-c9212",
+      storageBucket: "lulu-fashion-c9212.appspot.com",
+      messagingSenderId: "868027855676",
+      appId: "1:868027855676:web:b5c7fe99421ca875282439"
+    };
+
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    // تعبئة القسم والمنتج تلقائياً إذا جاء العميل من زر منتج في الرئيسية
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('cat')) document.getElementById('category').value = params.get('cat');
+    if (params.get('product')) document.getElementById('productName').value = params.get('product');
+
+    window.submitOrder = async function(channel) {
+      const form = document.getElementById('orderForm');
+      if (!form.reportValidity()) return;
+
+      const orderData = {
+        customerName: document.getElementById('custName').value.trim(),
+        phone: document.getElementById('custPhone').value.trim(),
+        address: document.getElementById('custAddress').value.trim(),
+        category: document.getElementById('category').value,
+        productName: document.getElementById('productName').value.trim() || "غير محدد",
+        size: document.getElementById('size').value.trim() || "غير محدد",
+        colorQty: document.getElementById('colorQty').value.trim() || "1",
+        notes: document.getElementById('notes').value.trim() || "لا يوجد",
+        channel: channel,
+        status: "جديد",
+        createdAt: serverTimestamp()
+      };
+
+      try {
+        // 1. حفظ الطلب في قاعدة البيانات ليظهر في لوحة الأدمن
+        await addDoc(collection(db, "orders"), orderData);
+      } catch (e) {
+        console.error("خطأ في حفظ الطلب بقاعدة البيانات:", e);
+      }
+
+      // 2. تجهيز نص الرسالة
+      const message = 
+`طلب جديد من موقع Lulu Fashion ✨
+------------------------
+👤 الاسم: ${orderData.customerName}
+📱 الموبايل: ${orderData.phone}
+📍 العنوان: ${orderData.address}
+👗 القسم: ${orderData.category}
+🏷️ الموديل: ${orderData.productName}
+📏 المقاس: ${orderData.size}
+🎨 اللون/الكمية: ${orderData.colorQty}
+📝 ملاحظات: ${orderData.notes}`;
+
+      if (channel === 'whatsapp') {
+        const waNumber = "201276577366";
+        const waUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(message)}`;
+        window.open(waUrl, '_blank');
+      } else {
+        // نسخ الرسالة لأن فيسبوك ماسنجر لا يدعم تعبئة النص التلقائي من الرابط الخارجي
+        await navigator.clipboard.writeText(message);
+        alert("تم حفظ طلبك ونسخ تفاصيله! سيتم فتح ماسنجر الآن، فقط قم بعمل لصق (Paste) وإرسال.");
+        window.open("https://m.me/61569750557714", '_blank');
+      }
+    };
+  </script>
+</body>
+</html>
