@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة تحكم الأدمن | Lulu Fashion</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #062529;
+      --bg-section: #082e33;
+      --bg-card: #0c3b41;
+      --bg-input: #07292d;
+      --gold: #d4af37;
+      --gold-hover: #e5c454;
+      --text-light: #f3f7f7;
+      --text-muted: #9fb8bc;
+      --danger: #ef4444;
+      --success: #22c55e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    body {
+      background: var(--bg-dark);
+      color: var(--text-light);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    nav {
+      background: rgba(4, 24, 27, 0.96);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.22);
+      padding: 12px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 1.2rem;
+    }
+
+    .nav-logo-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      background: #041c1f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .nav-logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .nav-logo-fallback {
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a, .nav-links button {
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text-light);
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      padding: 7px 15px;
+      border-radius: 22px;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #052023;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 22px;
+      font-weight: 800;
+    }
+
+    .btn-gold:hover {
+      background: var(--gold-hover);
+    }
+
+    .btn-danger-sm {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fecaca;
+      border: 1px solid rgba(239, 68, 68, 0.5);
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .login-wrapper {
+      max-width: 430px;
+      margin: 70px auto;
+      padding: 0 16px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      border-radius: 15px;
+      padding: 24px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    .card h1, .card h2 {
+      color: var(--gold);
+      margin-bottom: 14px;
+      font-weight: 800;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      background: var(--bg-input);
+      color: var(--text-light);
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .form-control:focus {
+      border-color: var(--gold);
+    }
+
+    .error-msg {
+      color: #fca5a5;
+      font-size: 0.86rem;
+      margin-top: 10px;
+      min-height: 20px;
+    }
+
+    .dash-container {
+      display: none;
+      max-width: 1240px;
+      margin: 30px auto 60px;
+      padding: 0 18px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .stat-box {
+      background: var(--bg-card);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      border-radius: 12px;
+      padding: 18px;
+      text-align: center;
+    }
+
+    .stat-box span {
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      display: block;
+    }
+
+    .stat-box strong {
+      color: var(--gold);
+      font-size: 1.7rem;
+      font-weight: 800;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: #093237;
+      color: var(--text-light);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      padding: 9px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--gold);
+      color: #052023;
+      border-color: var(--gold);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    th, td {
+      border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+      padding: 10px 8px;
+      text-align: right;
+      vertical-align: middle;
+    }
+
+    th {
+      color: var(--gold);
+      font-weight: 800;
+      background: rgba(6, 37, 41, 0.6);
+    }
+
+    .status-select {
+      background: var(--bg-input);
+      color: var(--text-light);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 0.82rem;
+    }
+
+    .feedback-msg {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      color: #86efac;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="nav-brand">
+      <span class="nav-logo-box">
+        <img
+          src="logo.jpg"
+          alt="Lulu Fashion Logo"
+          onload="this.nextElementSibling.style.display='none'"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='inline'"
+        >
+        <span class="nav-logo-fallback">LF</span>
+      </span>
+      <span>Lulu Fashion - Dashboard</span>
+    </a>
+
+    <div class="nav-links">
+      <a href="index.html" class="btn-outline">الرئيسية</a>
+      <a href="order.html" class="btn-outline">صفحة الطلب</a>
+      <button id="logoutBtn" class="btn-outline" style="display:none;">تسجيل خروج</button>
+    </div>
+  </nav>
+
+  <!-- شاشة دخول الأدمن -->
+  <div id="loginSection" class="login-wrapper">
+    <div class="card">
+      <h1 style="text-align:center;">دخول الإدارة فقط</h1>
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="adminEmail">البريد الإلكتروني</label>
+          <input type="email" id="adminEmail" class="form-control" required />
+        </div>
+        <div class="form-group">
+          <label for="adminPassword">كلمة المرور</label>
+          <input type="password" id="adminPassword" class="form-control" required />
+        </div>
+        <button type="submit" class="btn-gold" style="width:100%; border-radius:10px; padding:11px;">دخول</button>
+        <div id="loginError" class="error-msg"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- لوحة التحكم الكاملة بعد تسجيل الدخول -->
+  <main id="dashboardSection" class="dash-container">
+    <div class="stats-grid">
+      <div class="stat-box">
+        <span>إجمالي الطلبات</span>
+        <strong id="totalOrdersCount">0</strong>
+      </div>
+      <div class="stat-box">
+        <span>الطلبات الجديدة</span>
+        <strong id="newOrdersCount">0</strong>
+      </div>
+      <div class="stat-box">
+        <span>منتجات قاعدة البيانات</span>
+        <strong id="productsCount">0</strong>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('ordersTab', this)">إدارة الطلبات</button>
+      <button class="tab-btn" onclick="switchTab('productsTab', this)">إضافة وإدارة المنتجات</button>
+    </div>
+
+    <!-- تبويب الطلبات -->
+    <section id="ordersTab" class="tab-panel active">
+      <div class="card">
+        <h2>الطلبات الواردة</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>العميل</th>
+                <th>الهاتف</th>
+                <th>القسم</th>
+                <th>المنتج</th>
+                <th>الكمية</th>
+                <th>المقاس/اللون</th>
+                <th>العنوان</th>
+                <th>الحالة</th>
+                <th>إجراء</th>
+              </tr>
+            </thead>
+            <tbody id="ordersTableBody">
+              <tr><td colspan="9" style="text-align:center;">جاري تحميل الطلبات...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- تبويب إضافة وإدارة المنتجات -->
+    <section id="productsTab" class="tab-panel">
+      <div class="card" style="margin-bottom:22px;">
+        <h2>إضافة منتج جديد للموقع</h2>
+        <form id="addProductForm">
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="prodName">اسم المنتج *</label>
+              <input type="text" id="prodName" class="form-control" placeholder="مثال: طقم ملايات قطن فاخر" required />
+            </div>
+            <div class="form-group">
+              <label for="prodCategory">القسم *</label>
+              <select id="prodCategory" class="form-control" required>
+                <option value="فساتين سواريه">فساتين سواريه</option>
+                <option value="ملابس أطفال">ملابس أطفال</option>
+                <option value="تيشيرتات وبناطيل">تيشيرتات وبناطيل</option>
+                <option value="ملايات سرير">ملايات سرير</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="prodPrice">السعر *</label>
+              <input type="text" id="prodPrice" class="form-control" placeholder="مثال: 750 ج.م" required />
+            </div>
+            <div class="form-group">
+              <label for="prodImage">رابط صورة المنتج (اختياري)</label>
+              <input type="url" id="prodImage" class="form-control" placeholder="https://..." />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="prodDesc">وصف مختصر</label>
+            <input type="text" id="prodDesc" class="form-control" placeholder="خامة قطنية ناعمة ومقاسات متعددة..." />
+          </div>
+
+          <button type="submit" id="addProdBtn" class="btn-gold" style="border-radius:9px; padding:10px 22px;">حفظ المنتج في الموقع</button>
+          <div id="productFeedback" class="feedback-msg"></div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>المنتجات المضافة في قاعدة البيانات</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>الاسم</th>
+                <th>القسم</th>
+                <th>السعر</th>
+                <th>الوصف</th>
+                <th>حذف</th>
+              </tr>
+            </thead>
+            <tbody id="productsTableBody">
+              <tr><td colspan="5" style="text-align:center;">جاري تحميل المنتجات...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      deleteDoc,
+      updateDoc,
+      doc,
+      onSnapshot,
+      query,
+      orderBy,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCVWpYpvVQl3LK7a9iO4MKd39gOlv4TOq4",
+      authDomain: "lulu-fashion-c9212.firebaseapp.com",
+      projectId: "lulu-fashion-c9212",
+      storageBucket: "lulu-fashion-c9212.appspot.com",
+      messagingSenderId: "868027855676",
+      appId: "1:868027855676:web:b5c7fe99421ca875282439"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const loginSection = document.getElementById("loginSection");
+    const dashboardSection = document.getElementById("dashboardSection");
+    const logoutBtn = document.getElementById("logoutBtn");
+    const loginForm = document.getElementById("loginForm");
+    const loginError = document.getElementById("loginError");
+
+    let unsubOrders = null;
+    let unsubProducts = null;
+
+    window.switchTab = function(tabId, btnEl) {
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById(tabId).classList.add("active");
+      if (btnEl) btnEl.classList.add("active");
+    };
+
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      loginError.textContent = "";
+      const email = document.getElementById("adminEmail").value.trim();
+      const pass = document.getElementById("adminPassword").value;
+
+      try {
+        await signInWithEmailAndPassword(auth, email, pass);
+      } catch (err) {
+        loginError.textContent = "بيانات الدخول غير صحيحة أو الحساب غير مفعل في Firebase Auth.";
+      }
+    });
+
+    logoutBtn.addEventListener("click", async () => {
+      await signOut(auth);
+    });
+
+    function listenOrders() {
+      const ordersBody = document.getElementById("ordersTableBody");
+      const q = query(collection(db, "orders"), orderBy("createdAt", "desc"));
+
+      unsubOrders = onSnapshot(q, (snap) => {
+        document.getElementById("totalOrdersCount").textContent = snap.size;
+        let newCount = 0;
+
+        if (snap.empty) {
+          document.getElementById("newOrdersCount").textContent = "0";
+          ordersBody.innerHTML = `<tr><td colspan="9" style="text-align:center;">لا توجد طلبات حتى الآن.</td></tr>`;
+          return;
+        }
+
+        const rows = [];
+        snap.forEach((docSnap) => {
+          const d = docSnap.data();
+          if ((d.status || "جديد") === "جديد") newCount++;
+          const currentStatus = d.status || "جديد";
+          rows.push(`
+            <tr>
+              <td>${d.customerName || "-"}</td>
+              <td dir="ltr">${d.customerPhone || "-"}</td>
+              <td>${d.category || "-"}</td>
+              <td>${d.productName || "-"}</td>
+              <td>${d.quantity || 1}</td>
+              <td>${d.sizeOrColor || "-"}</td>
+              <td>${d.address || "-"}</td>
+              <td>
+                <select class="status-select" onchange="updateOrderStatus('${docSnap.id}', this.value)">
+                  <option value="جديد" ${currentStatus === "جديد" ? "selected" : ""}>جديد</option>
+                  <option value="قيد التنفيذ" ${currentStatus === "قيد التنفيذ" ? "selected" : ""}>قيد التنفيذ</option>
+                  <option value="مكتمل" ${currentStatus === "مكتمل" ? "selected" : ""}>مكتمل</option>
+                  <option value="ملغي" ${currentStatus === "ملغي" ? "selected" : ""}>ملغي</option>
+                </select>
+              </td>
+              <td>
+                <button class="btn-danger-sm" onclick="deleteOrderDoc('${docSnap.id}')">حذف</button>
+              </td>
+            </tr>
+          `);
+        });
+
+        document.getElementById("newOrdersCount").textContent = newCount;
+        ordersBody.innerHTML = rows.join("");
+      }, (err) => {
+        console.error(err);
+        ordersBody.innerHTML = `<tr><td colspan="9" style="text-align:center; color:#fca5a5;">تعذر قراءة الطلبات، راجع قواعد Firestore.</td></tr>`;
+      });
+    }
+
+    function listenProducts() {
+      const prodBody = document.getElementById("productsTableBody");
+
+      unsubProducts = onSnapshot(collection(db, "products"), (snap) => {
+        document.getElementById("productsCount").textContent = snap.size;
+
+        if (snap.empty) {
+          prodBody.innerHTML = `<tr><td colspan="5" style="text-align:center;">لم يتم إضافة منتجات في قاعدة البيانات بعد.</td></tr>`;
+          return;
+        }
+
+        const rows = [];
+        snap.forEach((docSnap) => {
+          const p = docSnap.data();
+          rows.push(`
+            <tr>
+              <td>${p.name || "-"}</td>
+              <td>${p.category || "-"}</td>
+              <td>${p.price || "-"}</td>
+              <td>${p.description || "-"}</td>
+              <td>
+                <button class="btn-danger-sm" onclick="deleteProductDoc('${docSnap.id}')">حذف</button>
+              </td>
+            </tr>
+          `);
+        });
+
+        prodBody.innerHTML = rows.join("");
+      }, (err) => {
+        console.error(err);
+        prodBody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:#fca5a5;">تعذر تحميل المنتجات.</td></tr>`;
+      });
+    }
+
+    window.updateOrderStatus = async function(id, status) {
+      await updateDoc(doc(db, "orders", id), { status });
+    };
+
+    window.deleteOrderDoc = async function(id) {
+      if (confirm("هل أنت متأكد من حذف هذا الطلب؟")) {
+        await deleteDoc(doc(db, "orders", id));
+      }
+    };
+
+    window.deleteProductDoc = async function(id) {
+      if (confirm("هل أنت متأكد من حذف هذا المنتج من الموقع؟")) {
+        await deleteDoc(doc(db, "products", id));
+      }
+    };
+
+    document.getElementById("addProductForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("addProdBtn");
+      const feedback = document.getElementById("productFeedback");
+      feedback.textContent = "";
+      btn.disabled = true;
+
+      const prodObj = {
+        name: document.getElementById("prodName").value.trim(),
+        category: document.getElementById("prodCategory").value,
+        price: document.getElementById("prodPrice").value.trim(),
+        image: document.getElementById("prodImage").value.trim() || "https://via.placeholder.com/400x450/eeeeee/07282c?text=Lulu+Fashion",
+        description: document.getElementById("prodDesc").value.trim(),
+        createdAt: serverTimestamp()
+      };
+
+      try {
+        await addDoc(collection(db, "products"), prodObj);
+        feedback.style.color = "#86efac";
+        feedback.textContent = "تم إضافة المنتج بنجاح وسيظهر في الصفحة الرئيسية!";
+        document.getElementById("addProductForm").reset();
+      } catch (err) {
+        console.error(err);
+        feedback.style.color = "#fca5a5";
+        feedback.textContent = "حدث خطأ أثناء إضافة المنتج، تأكد من صلاحيات Firestore.";
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    onAuthStateChanged(auth, (user) => {
+      if (unsubOrders) { unsubOrders(); unsubOrders = null; }
+      if (unsubProducts) { unsubProducts(); unsubProducts = null; }
+
+      if (user) {
+        loginSection.style.display = "none";
+        dashboardSection.style.display = "block";
+        logoutBtn.style.display = "inline-block";
+        listenOrders();
+        listenProducts();
+      } else {
+        loginSection.style.display = "block";
+        dashboardSection.style.display = "none";
+        logoutBtn.style.display = "none";
+      }
+    });
+  </script>
+</body>
+</html>
