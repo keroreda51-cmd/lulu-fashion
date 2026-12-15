@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>توليد أيقونات PNG</title>
+  <style>
+    body {
+      background: #062529;
+      color: #f3f7f7;
+      font-family: 'Cairo', sans-serif;
+      text-align: center;
+      padding: 40px 20px;
+    }
+    button {
+      background: #d4af37;
+      color: #052023;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-weight: 800;
+      cursor: pointer;
+      margin: 8px;
+      font-size: 1rem;
+    }
+    .preview {
+      margin-top: 25px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    img {
+      border: 1px solid #d4af37;
+      border-radius: 12px;
+      background: #0c3b41;
+    }
+  </style>
+</head>
+<body>
+  <h2>توليد أيقونات PNG من logo.jpg</h2>
+  <p>تأكد أن ملف <b>logo.jpg</b> موجود بجانب هذا الملف ثم اضغط لتنزيل الأيقونتين.</p>
+
+  <div>
+    <button onclick="downloadIcon(192, 'icon-192.png')">تنزيل icon-192.png</button>
+    <button onclick="downloadIcon(512, 'icon-512.png')">تنزيل icon-512.png</button>
+  </div>
+
+  <div class="preview">
+    <div>
+      <p>192×192</p>
+      <img id="prev192" width="120" height="120" alt="192" />
+    </div>
+    <div>
+      <p>512×512</p>
+      <img id="prev512" width="120" height="120" alt="512" />
+    </div>
+  </div>
+
+  <script>
+    const baseImg = new Image();
+    baseImg.src = "logo.jpg";
+
+    function renderToDataUrl(size) {
+      const canvas = document.createElement("canvas");
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext("2d");
+
+      // خلفية داكنة متناسقة مع هوية الموقع
+      ctx.fillStyle = "#062529";
+      ctx.fillRect(0, 0, size, size);
+
+      // قص مربع متمركز من وسط الصورة بدون تشويه
+      const side = Math.min(baseImg.width, baseImg.height);
+      const sx = (baseImg.width - side) / 2;
+      const sy = (baseImg.height - side) / 2;
+
+      ctx.drawImage(baseImg, sx, sy, side, side, 0, 0, size, size);
+      return canvas.toDataURL("image/png");
+    }
+
+    baseImg.onload = () => {
+      document.getElementById("prev192").src = renderToDataUrl(192);
+      document.getElementById("prev512").src = renderToDataUrl(512);
+    };
+
+    baseImg.onerror = () => {
+      alert("لم يتم العثور على logo.jpg بجانب الملف، أو افتح الصفحة عبر سيرفر محلي / رابط GitHub.");
+    };
+
+    function downloadIcon(size, filename) {
+      if (!baseImg.complete || baseImg.naturalWidth === 0) {
+        alert("الصورة لم تُحمّل بعد، انتظر ثانية ثم جرّب.");
+        return;
+      }
+      const link = document.createElement("a");
+      link.href = renderToDataUrl(size);
+      link.download = filename;
+      link.click();
+    }
+  </script>
+</body>
+</html>
