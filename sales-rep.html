@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إدارة الطلبات للمندوب | Lulu Fashion</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <style>
+    :root {
+      --bg-dark: #062529;
+      --bg-section: #082e33;
+      --bg-card: #0c3b41;
+      --bg-input: #07292d;
+      --gold: #d4af37;
+      --gold-hover: #e5c454;
+      --text-light: #f3f7f7;
+      --text-muted: #9fb8bc;
+      --danger: #ef4444;
+      --success: #22c55e;
+      --warning: #f59e0b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    body {
+      background: var(--bg-dark);
+      color: var(--text-light);
+      min-height: 100vh;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    nav {
+      background: rgba(4, 24, 27, 0.96);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.22);
+      padding: 12px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 1.15rem;
+    }
+
+    .nav-logo-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      background: #041c1f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .nav-logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .nav-logo-fallback {
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a, .nav-links button {
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text-light);
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      padding: 7px 14px;
+      border-radius: 22px;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #052023;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 22px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-gold:hover {
+      background: var(--gold-hover);
+    }
+
+    .btn-gold:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .login-wrapper {
+      max-width: 430px;
+      margin: 70px auto;
+      padding: 0 16px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      border-radius: 15px;
+      padding: 24px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    .card h1, .card h2 {
+      color: var(--gold);
+      margin-bottom: 14px;
+      font-weight: 800;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      background: var(--bg-input);
+      color: var(--text-light);
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .form-control:focus {
+      border-color: var(--gold);
+    }
+
+    .error-msg {
+      color: #fca5a5;
+      font-size: 0.86rem;
+      margin-top: 10px;
+      min-height: 20px;
+    }
+
+    .feedback-msg {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      color: #86efac;
+      min-height: 20px;
+    }
+
+    .rep-container {
+      display: none;
+      max-width: 1280px;
+      margin: 30px auto 60px;
+      padding: 0 18px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .stat-box {
+      background: var(--bg-card);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      border-radius: 12px;
+      padding: 18px;
+      text-align: center;
+    }
+
+    .stat-box span {
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      display: block;
+    }
+
+    .stat-box strong {
+      color: var(--gold);
+      font-size: 1.65rem;
+      font-weight: 800;
+    }
+
+    .filters-bar {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 640px) {
+      .filters-bar {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    th, td {
+      border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+      padding: 10px 8px;
+      text-align: right;
+      vertical-align: middle;
+    }
+
+    th {
+      color: var(--gold);
+      font-weight: 800;
+      background: rgba(6, 37, 41, 0.65);
+    }
+
+    .status-select {
+      background: var(--bg-input);
+      color: var(--text-light);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-size: 0.82rem;
+    }
+
+    .note-input {
+      background: var(--bg-input);
+      color: var(--text-light);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-size: 0.8rem;
+      width: 100%;
+      min-width: 130px;
+    }
+
+    .action-btns {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .btn-invoice-sm {
+      background: rgba(56, 189, 248, 0.16);
+      color: #7dd3fc;
+      border: 1px solid rgba(125, 211, 252, 0.45);
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-copy-sm {
+      background: rgba(212, 175, 55, 0.16);
+      color: var(--gold);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-save-sm {
+      background: rgba(34, 197, 94, 0.16);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      z-index: 400;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--bg-card);
+      border: 1px solid var(--gold);
+      border-radius: 16px;
+      padding: 24px;
+      max-width: 840px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      position: relative;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+      padding-bottom: 10px;
+    }
+
+    .modal-header h3 {
+      color: var(--gold);
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+
+    .modal-close {
+      background: #062529;
+      color: var(--gold);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 50%;
+      width: 34px;
+      height: 34px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .a4-sheet {
+      width: 100%;
+      max-width: 794px;
+      min-height: 600px;
+      margin: 0 auto;
+      background: #ffffff;
+      color: #07292d;
+      border-radius: 10px;
+      padding: 28px 32px;
+      border: 2px solid #d4af37;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .a4-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #d4af37;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      gap: 12px;
+    }
+
+    .a4-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .a4-brand img {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #d4af37;
+    }
+
+    .a4-brand-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #062529;
+    }
+
+    .a4-brand-sub {
+      font-size: 0.85rem;
+      color: #4b6569;
+    }
+
+    .a4-meta {
+      text-align: left;
+      font-size: 0.85rem;
+      color: #07292d;
+    }
+
+    .a4-customer-box {
+      background: #f5f9f9;
+      border: 1px solid #d7e4e6;
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 8px;
+      font-size: 0.9rem;
+    }
+
+    .a4-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+      font-size: 0.9rem;
+    }
+
+    .a4-table th, .a4-table td {
+      border: 1px solid #cbd5e1;
+      padding: 10px;
+      text-align: right;
+      color: #07292d;
+      background: transparent;
+    }
+
+    .a4-table th {
+      background: #062529;
+      color: #d4af37;
+    }
+
+    .a4-footer {
+      border-top: 2px solid #d4af37;
+      padding-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: #062529;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="nav-brand">
+      <span class="nav-logo-box">
+        <img
+          src="logo.jpg"
+          alt="Lulu Fashion Logo"
+          onload="this.nextElementSibling.style.display='none'"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='inline'"
+        >
+        <span class="nav-logo-fallback">LF</span>
+      </span>
+      <span>Lulu Fashion - صفحة المندوب</span>
+    </a>
+
+    <div class="nav-links">
+      <a href="index.html" class="btn-outline">الرئيسية</a>
+      <a href="order.html" class="btn-outline">صفحة الطلب</a>
+      <a href="admin-dashboard.html" class="btn-outline">لوحة الأدمن</a>
+      <button id="logoutBtn" class="btn-outline" style="display:none;">تسجيل خروج</button>
+    </div>
+  </nav>
+
+  <div id="loginSection" class="login-wrapper">
+    <div class="card">
+      <h1 style="text-align:center;">دخول المندوب</h1>
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="repEmail">البريد الإلكتروني</label>
+          <input type="email" id="repEmail" class="form-control" required />
+        </div>
+        <div class="form-group">
+          <label for="repPassword">كلمة المرور</label>
+          <input type="password" id="repPassword" class="form-control" required />
+        </div>
+        <button type="submit" class="btn-gold" style="width:100%; border-radius:10px; padding:11px;">دخول</button>
+        <div id="loginError" class="error-msg"></div>
+      </form>
+    </div>
+  </div>
+
+  <main id="repSection" class="rep-container">
+    <div class="stats-grid">
+      <div class="stat-box">
+        <span>إجمالي الطلبات</span>
+        <strong id="repTotalCount">0</strong>
+      </div>
+      <div class="stat-box">
+        <span>طلبات جديدة</span>
+        <strong id="repNewCount">0</strong>
+      </div>
+      <div class="stat-box">
+        <span>قيد التنفيذ / التوصيل</span>
+        <strong id="repInProgressCount">0</strong>
+      </div>
+      <div class="stat-box">
+        <span>طلبات مكتملة</span>
+        <strong id="repCompletedCount">0</strong>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>متابعة وتحديث حالات الطلبات</h2>
+
+      <div class="filters-bar">
+        <input
+          type="text"
+          id="repSearchInput"
+          class="form-control"
+          placeholder="ابحث باسم العميل، رقم التليفون، العنوان، أو الصنف..."
+        />
+        <select id="repStatusFilter" class="form-control">
+          <option value="ALL">كل الحالات</option>
+          <option value="جديد">جديد</option>
+          <option value="معتمد">معتمد</option>
+          <option value="قيد التنفيذ">قيد التنفيذ</option>
+          <option value="مكتمل">مكتمل</option>
+          <option value="ملغي">ملغي</option>
+        </select>
+      </div>
+
+      <div id="repFeedback" class="feedback-msg"></div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>العميل</th>
+              <th>الهاتف</th>
+              <th>القسم</th>
+              <th>المنتج</th>
+              <th>الكمية</th>
+              <th>المقاس/اللون</th>
+              <th>العنوان</th>
+              <th>حالة الطلب</th>
+              <th>ملاحظة المندوب</th>
+              <th>إجراءات</th>
+            </tr>
+          </thead>
+          <tbody id="repOrdersBody">
+            <tr><td colspan="10" style="text-align:center;">جاري تحميل الطلبات...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <div id="invoiceModal" class="modal-backdrop" onclick="closeInvoiceModal()">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h3>بيان طلب مقاس A4 (تحميل كصورة)</h3>
+        <button type="button" class="modal-close" onclick="closeInvoiceModal()">✕</button>
+      </div>
+
+      <div id="a4InvoiceSheet" class="a4-sheet">
+        <div>
+          <div class="a4-header">
+            <div class="a4-brand">
+              <img src="logo.jpg" alt="Lulu Fashion" onerror="this.style.display='none'">
+              <div>
+                <div class="a4-brand-title">لؤلؤ فاشون — Lulu Fashion</div>
+                <div class="a4-brand-sub">بيان طلب / فاتورة عميل</div>
+              </div>
+            </div>
+            <div class="a4-meta">
+              <div><strong>رقم البيان:</strong> <span id="invOrderId">-</span></div>
+              <div><strong>التاريخ:</strong> <span id="invDate">-</span></div>
+              <div><strong>الحالة:</strong> <span id="invStatus">-</span></div>
+            </div>
+          </div>
+
+          <div class="a4-customer-box">
+            <div><strong>اسم العميل:</strong> <span id="invCustomer">-</span></div>
+            <div><strong>رقم تليفون العميل:</strong> <span id="invPhone" dir="ltr">-</span></div>
+            <div><strong>العنوان:</strong> <span id="invAddress">-</span></div>
+          </div>
+
+          <table class="a4-table">
+            <thead>
+              <tr>
+                <th>القسم</th>
+                <th>الصنف / المنتج</th>
+                <th>المقاس / اللون</th>
+                <th>الكمية</th>
+                <th>السعر</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td id="invCategory">-</td>
+                <td id="invProduct">-</td>
+                <td id="invSizeColor">-</td>
+                <td id="invQty">1</td>
+                <td id="invPrice">-</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="a4-footer">
+          <div>📞 رقم التواصل: 01276577366</div>
+          <div>📘 فيسبوك: facebook.com/profile.php?id=61569750557714</div>
+        </div>
+      </div>
+
+      <div id="invoiceActionMsg" class="feedback-msg"></div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-outline" onclick="closeInvoiceModal()">إغلاق</button>
+        <button type="button" class="btn-gold" style="border-radius:9px;padding:9px 20px;" onclick="downloadInvoiceImage()">تحميل كصورة PNG</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      updateDoc,
+      doc,
+      query,
+      orderBy,
+      onSnapshot,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCVWpYpvVQl3LK7a9iO4MKd39gOlv4TOq4",
+      authDomain: "lulu-fashion-c9212.firebaseapp.com",
+      projectId: "lulu-fashion-c9212",
+      storageBucket: "lulu-fashion-c9212.appspot.com",
+      messagingSenderId: "868027855676",
+      appId: "1:868027855676:web:b5c7fe99421ca875282439"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const loginSection = document.getElementById("loginSection");
+    const repSection = document.getElementById("repSection");
+    const logoutBtn = document.getElementById("logoutBtn");
+    const loginForm = document.getElementById("loginForm");
+    const loginError = document.getElementById("loginError");
+    const repSearchInput = document.getElementById("repSearchInput");
+    const repStatusFilter = document.getElementById("repStatusFilter");
+    const repFeedback = document.getElementById("repFeedback");
+
+    let unsubOrders = null;
+    let ordersMap = {};
+    let ordersList = [];
+    let currentInvoiceOrder = null;
+
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      loginError.textContent = "";
+      const email = document.getElementById("repEmail").value.trim();
+      const pass = document.getElementById("repPassword").value;
+
+      try {
+        await signInWithEmailAndPassword(auth, email, pass);
+      } catch (err) {
+        console.error(err);
+        loginError.textContent = "بيانات الدخول غير صحيحة أو الحساب غير مفعل في Firebase Auth.";
+      }
+    });
+
+    logoutBtn.addEventListener("click", async () => {
+      await signOut(auth);
+    });
+
+    function updateStats(list) {
+      document.getElementById("repTotalCount").textContent = list.length;
+      document.getElementById("repNewCount").textContent = list.filter(o => (o.status || "جديد") === "جديد").length;
+      document.getElementById("repInProgressCount").textContent = list.filter(o => (o.status || "") === "قيد التنفيذ").length;
+      document.getElementById("repCompletedCount").textContent = list.filter(o => (o.status || "") === "مكتمل").length;
+    }
+
+    function renderFilteredOrders() {
+      const tbody = document.getElementById("repOrdersBody");
+      const term = (repSearchInput.value || "").trim().toLowerCase();
+      const statusFilter = repStatusFilter.value;
+
+      const filtered = ordersList.filter((item) => {
+        const d = item.data;
+        const st = d.status || "جديد";
+        if (statusFilter !== "ALL" && st !== statusFilter) return false;
+
+        if (!term) return true;
+        const hay = [
+          d.customerName,
+          d.customerPhone,
+          d.address,
+          d.productName,
+          d.category
+        ].map(v => String(v || "").toLowerCase()).join(" ");
+        return hay.includes(term);
+      });
+
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="10" style="text-align:center;">لا توجد طلبات مطابقة للبحث أو الفلتر.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(({ id, data: d }) => {
+        const currentStatus = d.status || "جديد";
+        const noteVal = d.repNote || "";
+        return `
+          <tr>
+            <td>${d.customerName || "-"}</td>
+            <td dir="ltr">${d.customerPhone || "-"}</td>
+            <td>${d.category || "-"}</td>
+            <td>${d.productName || "-"}</td>
+            <td>${d.quantity ?? 1}</td>
+            <td>${d.sizeOrColor || "-"}</td>
+            <td>${d.address || "-"}</td>
+            <td>
+              <select class="status-select" onchange="repUpdateStatus('${id}', this.value)">
+                <option value="جديد" ${currentStatus === "جديد" ? "selected" : ""}>جديد</option>
+                <option value="معتمد" ${currentStatus === "معتمد" ? "selected" : ""}>معتمد</option>
+                <option value="قيد التنفيذ" ${currentStatus === "قيد التنفيذ" ? "selected" : ""}>قيد التنفيذ</option>
+                <option value="مكتمل" ${currentStatus === "مكتمل" ? "selected" : ""}>مكتمل</option>
+                <option value="ملغي" ${currentStatus === "ملغي" ? "selected" : ""}>ملغي</option>
+              </select>
+            </td>
+            <td>
+              <input
+                type="text"
+                id="rep-note-${id}"
+                class="note-input"
+                value="${noteVal.replace(/"/g, "&quot;")}"
+                placeholder="ملاحظة التوصيل..."
+              />
+            </td>
+            <td>
+              <div class="action-btns">
+                <button type="button" class="btn-save-sm" onclick="repSaveNote('${id}')">حفظ الملاحظة</button>
+                <button type="button" class="btn-copy-sm" onclick="repCopyOrder('${id}')">نسخ</button>
+                <button type="button" class="btn-invoice-sm" onclick="openInvoiceModal('${id}')">بيان A4</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    repSearchInput.addEventListener("input", renderFilteredOrders);
+    repStatusFilter.addEventListener("change", renderFilteredOrders);
+
+    window.repUpdateStatus = async function(orderId, newStatus) {
+      repFeedback.style.color = "#86efac";
+      repFeedback.textContent = "جاري تحديث حالة الطلب...";
+      try {
+        await updateDoc(doc(db, "orders", orderId), {
+          status: newStatus,
+          repUpdatedAt: serverTimestamp()
+        });
+        repFeedback.textContent = `تم تحديث حالة الطلب إلى (${newStatus}).`;
+      } catch (err) {
+        console.error(err);
+        repFeedback.style.color = "#fca5a5";
+        repFeedback.textContent = "تعذر تحديث الحالة، راجع صلاحيات Firestore.";
+      }
+    };
+
+    window.repSaveNote = async function(orderId) {
+      const inputEl = document.getElementById(`rep-note-${orderId}`);
+      if (!inputEl) return;
+      const noteText = inputEl.value.trim();
+
+      repFeedback.style.color = "#86efac";
+      repFeedback.textContent = "جاري حفظ ملاحظة المندوب...";
+      try {
+        await updateDoc(doc(db, "orders", orderId), {
+          repNote: noteText,
+          repUpdatedAt: serverTimestamp()
+        });
+        repFeedback.textContent = "تم حفظ ملاحظة المندوب بنجاح.";
+      } catch (err) {
+        console.error(err);
+        repFeedback.style.color = "#fca5a5";
+        repFeedback.textContent = "تعذر حفظ الملاحظة، راجع صلاحيات Firestore.";
+      }
+    };
+
+    window.repCopyOrder = async function(orderId) {
+      const d = ordersMap[orderId];
+      if (!d) return;
+      const summary = [
+        `طلب رقم: ${orderId.slice(0, 8).toUpperCase()}`,
+        `العميل: ${d.customerName || "-"}`,
+        `الهاتف: ${d.customerPhone || "-"}`,
+        `العنوان: ${d.address || "-"}`,
+        `الصنف: ${d.productName || "-"} (${d.category || "-"})`,
+        `الكمية: ${d.quantity ?? 1} | المقاس/اللون: ${d.sizeOrColor || "-"}`,
+        `الحالة: ${d.status || "جديد"}`
+      ].join("\n");
+
+      try {
+        await navigator.clipboard.writeText(summary);
+        repFeedback.style.color = "#86efac";
+        repFeedback.textContent = "تم نسخ بيانات الطلب إلى الحافظة.";
+      } catch {
+        repFeedback.style.color = "#fca5a5";
+        repFeedback.textContent = "تعذر النسخ تلقائياً في هذا المتصفح.";
+      }
+    };
+
+    window.openInvoiceModal = function(orderId) {
+      const order = ordersMap[orderId];
+      if (!order) return;
+      currentInvoiceOrder = { id: orderId, ...order };
+
+      document.getElementById("invOrderId").textContent = orderId.slice(0, 8).toUpperCase();
+      document.getElementById("invDate").textContent = new Date().toLocaleDateString("ar-EG");
+      document.getElementById("invStatus").textContent = order.status || "جديد";
+      document.getElementById("invCustomer").textContent = order.customerName || "-";
+      document.getElementById("invPhone").textContent = order.customerPhone || "-";
+      document.getElementById("invAddress").textContent = order.address || "-";
+      document.getElementById("invCategory").textContent = order.category || "-";
+      document.getElementById("invProduct").textContent = order.productName || "-";
+      document.getElementById("invSizeColor").textContent = order.sizeOrColor || "-";
+      document.getElementById("invQty").textContent = order.quantity ?? 1;
+      document.getElementById("invPrice").textContent = order.price || "حسب الاتفاق";
+      document.getElementById("invoiceActionMsg").textContent = "";
+
+      document.getElementById("invoiceModal").classList.add("open");
+    };
+
+    window.closeInvoiceModal = function() {
+      document.getElementById("invoiceModal").classList.remove("open");
+    };
+
+    window.downloadInvoiceImage = async function() {
+      const msgEl = document.getElementById("invoiceActionMsg");
+      const sheet = document.getElementById("a4InvoiceSheet");
+      if (!sheet || !currentInvoiceOrder) return;
+
+      msgEl.style.color = "#86efac";
+      msgEl.textContent = "جاري تجهيز الصورة وتحميلها على جهازك...";
+
+      try {
+        const canvas = await html2canvas(sheet, { scale: 2, useCORS: true, backgroundColor: "#ffffff" });
+        const dataUrl = canvas.toDataURL("image/png");
+        const safeName = String(currentInvoiceOrder.customerName || "invoice")
+          .trim()
+          .replace(/[^\u0600-\u06FFa-zA-Z0-9_-]+/g, "_");
+        const link = document.createElement("a");
+        link.href = dataUrl;
+        link.download = `Lulu-Fashion-${safeName}-${currentInvoiceOrder.id.slice(0, 6)}.png`;
+        link.click();
+
+        msgEl.textContent = "تم تحميل الصورة بنجاح؛ يمكنك إرسالها للعميل الآن.";
+      } catch (err) {
+        console.error(err);
+        msgEl.style.color = "#fca5a5";
+        msgEl.textContent = "تعذر إنشاء الصورة حالياً، تأكد من تحميل مكتبة html2canvas.";
+      }
+    };
+
+    function listenRepOrders() {
+      const tbody = document.getElementById("repOrdersBody");
+      const q = query(collection(db, "orders"), orderBy("createdAt", "desc"));
+
+      unsubOrders = onSnapshot(q, (snap) => {
+        ordersMap = {};
+        ordersList = [];
+
+        snap.forEach((docSnap) => {
+          const data = docSnap.data();
+          ordersMap[docSnap.id] = data;
+          ordersList.push({ id: docSnap.id, data });
+        });
+
+        updateStats(ordersList.map(x => x.data));
+        renderFilteredOrders();
+      }, (err) => {
+        console.error(err);
+        tbody.innerHTML = `<tr><td colspan="10" style="text-align:center; color:#fca5a5;">تعذر قراءة الطلبات، راجع قواعد Firestore.</td></tr>`;
+      });
+    }
+
+    onAuthStateChanged(auth, (user) => {
+      if (unsubOrders) {
+        unsubOrders();
+        unsubOrders = null;
+      }
+
+      if (user) {
+        loginSection.style.display = "none";
+        repSection.style.display = "block";
+        logoutBtn.style.display = "inline-block";
+        listenRepOrders();
+      } else {
+        loginSection.style.display = "block";
+        repSection.style.display = "none";
+        logoutBtn.style.display = "none";
+      }
+    });
+  </script>
+</body>
+</html>
