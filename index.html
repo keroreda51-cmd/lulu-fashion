@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lulu Fashion | لؤلؤ فاشون 2027</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #062529;
+      --bg-section: #082e33;
+      --bg-card: #0c3b41;
+      --gold: #d4af37;
+      --gold-hover: #e5c454;
+      --text-light: #f3f7f7;
+      --text-muted: #9fb8bc;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg-dark);
+      color: var(--text-light);
+      line-height: 1.65;
+      overflow-x: hidden;
+      padding-bottom: 64px;
+    }
+
+    /* طبقة تساقط الثلج */
+    .snowfall-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 250;
+      overflow: hidden;
+    }
+
+    .snowflake {
+      position: fixed;
+      top: -24px;
+      color: rgba(243, 247, 247, 0.85);
+      text-shadow: 0 0 6px rgba(212, 175, 55, 0.35);
+      user-select: none;
+      animation-name: snowFall;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+      will-change: transform;
+    }
+
+    @keyframes snowFall {
+      0% {
+        transform: translate3d(0, -24px, 0) rotate(0deg);
+      }
+      100% {
+        transform: translate3d(-28px, 105vh, 0) rotate(360deg);
+      }
+    }
+
+    /* عربة بابا نويل بالغزلان المذهبة المتحركة في الأسفل */
+    .christmas-sleigh-track {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 54px;
+      pointer-events: none;
+      z-index: 260;
+      overflow: hidden;
+      background: linear-gradient(to top, rgba(4, 24, 27, 0.92), rgba(4, 24, 27, 0));
+    }
+
+    .sleigh-runner {
+      position: absolute;
+      bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      animation: sleighRide 18s linear infinite;
+      will-change: transform;
+    }
+
+    @keyframes sleighRide {
+      0% {
+        transform: translate3d(105vw, 0, 0);
+      }
+      100% {
+        transform: translate3d(-340px, 0, 0);
+      }
+    }
+
+    /* شريط التنقل */
+    nav {
+      background: rgba(4, 24, 27, 0.96);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.28);
+      padding: 12px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .nav-left-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 1.25rem;
+    }
+
+    .nav-logo-wrap {
+      position: relative;
+      width: 46px;
+      height: 46px;
+      flex-shrink: 0;
+    }
+
+    .santa-hat-svg {
+      position: absolute;
+      top: -13px;
+      right: -5px;
+      width: 30px;
+      height: 24px;
+      transform: rotate(12deg);
+      pointer-events: none;
+      z-index: 5;
+      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.45));
+    }
+
+    .nav-logo-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      background: #041c1f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .nav-logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .nav-logo-fallback {
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .year-2027-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #0b4636 0%, #14532d 100%);
+      border: 1.5px solid var(--gold);
+      color: #f7df79;
+      font-weight: 800;
+      font-size: 0.88rem;
+      letter-spacing: 0.5px;
+      box-shadow: 0 0 12px rgba(212, 175, 55, 0.25);
+    }
+
+    .year-2027-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--text-light);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #052023 !important;
+      padding: 8px 18px;
+      border-radius: 25px;
+      font-weight: 800 !important;
+      border: none;
+      cursor: pointer;
+      display: inline-block;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .btn-gold:hover {
+      background: var(--gold-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline-gold {
+      background: transparent;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: 7px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.2s;
+    }
+
+    .btn-outline-gold:hover {
+      background: var(--gold);
+      color: #052023;
+    }
+
+    /* القسم الترحيبي */
+    .hero {
+      padding: 72px 5% 56px;
+      background: radial-gradient(circle at top right, rgba(20, 83, 45, 0.34), transparent 55%),
+                  radial-gradient(circle at bottom left, rgba(212, 175, 55, 0.14), transparent 60%);
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(20, 83, 45, 0.45);
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      color: #f7df79;
+      padding: 5px 16px;
+      border-radius: 30px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.9rem, 4vw, 3.1rem);
+      font-weight: 800;
+      margin-bottom: 14px;
+      color: var(--text-light);
+    }
+
+    .hero h1 span {
+      color: var(--gold);
+    }
+
+    .hero p {
+      max-width: 690px;
+      margin: 0 auto 28px;
+      color: var(--text-muted);
+      font-size: 1.03rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-ghost {
+      border: 1px solid rgba(212, 175, 55, 0.6);
+      color: var(--text-light);
+      padding: 9px 22px;
+      border-radius: 25px;
+      text-decoration: none;
+      font-weight: 700;
+      transition: all 0.2s;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* الأقسام */
+    section.page-section {
+      padding: 60px 5%;
+    }
+
+    section.alt-bg {
+      background: var(--bg-section);
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      color: var(--gold);
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      max-width: 620px;
+      margin: 0 auto;
+      font-size: 0.96rem;
+    }
+
+    /* شبكة الأقسام */
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 20px;
+    }
+
+    .category-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      border-radius: 16px;
+      padding: 24px 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+
+    .category-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--gold);
+    }
+
+    .category-icon {
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+    }
+
+    .category-card h3 {
+      color: var(--gold);
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+    }
+
+    .category-card p {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    /* فلاتر المنتجات */
+    .filter-bar {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .filter-btn {
+      background: var(--bg-card);
+      color: var(--text-light);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      padding: 7px 16px;
+      border-radius: 20px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--gold);
+      color: #052023;
+      border-color: var(--gold);
+    }
+
+    .filter-btn.special-filter {
+      border-color: rgba(247, 223, 121, 0.55);
+      color: #f7df79;
+    }
+
+    .filter-btn.special-filter.active,
+    .filter-btn.special-filter:hover {
+      background: linear-gradient(135deg, #d4af37 0%, #e5c454 100%);
+      color: #052023;
+      border-color: var(--gold);
+    }
+
+    /* شبكة المنتجات */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 22px;
+    }
+
+    .product-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+    }
+
+    /* تصميم مميز خاص بكروت التفصيل والطلب الخاص */
+    .product-card.bespoke-card {
+      background: linear-gradient(170deg, #104950 0%, #093237 62%, #07282c 100%);
+      border: 1.5px solid rgba(247, 223, 121, 0.55);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(247, 223, 121, 0.22);
+    }
+
+    .product-card.bespoke-card:hover {
+      border-color: #f7df79;
+      box-shadow: 0 14px 32px rgba(212, 175, 55, 0.18), inset 0 1px 0 rgba(247, 223, 121, 0.35);
+    }
+
+    .product-img-wrap {
+      position: relative;
+      height: 270px;
+      background: #041d20;
+      overflow: hidden;
+    }
+
+    .product-card.bespoke-card .product-img-wrap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-bottom: 1px solid rgba(247, 223, 121, 0.35);
+      pointer-events: none;
+    }
+
+    .product-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .product-multi-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(4, 24, 27, 0.88);
+      color: var(--gold);
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      z-index: 2;
+    }
+
+    .bespoke-ribbon {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: linear-gradient(135deg, rgba(11, 70, 54, 0.94), rgba(6, 37, 41, 0.94));
+      color: #f7df79;
+      border: 1px solid rgba(247, 223, 121, 0.7);
+      border-radius: 999px;
+      padding: 3px 11px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+      z-index: 2;
+    }
+
+    .product-body {
+      padding: 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .product-cat {
+      font-size: 0.78rem;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .product-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      margin: 3px 0 6px;
+    }
+
+    .product-card.bespoke-card .product-title {
+      color: #fffdf5;
+    }
+
+    .product-desc {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .product-stock-line {
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-top: 8px;
+    }
+
+    .stock-available {
+      color: #4ade80;
+    }
+
+    .stock-out {
+      color: #f87171;
+    }
+
+    .stock-bespoke {
+      display: inline-block;
+      color: #f7df79;
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid rgba(247, 223, 121, 0.35);
+      border-radius: 10px;
+      padding: 5px 10px;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .product-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid rgba(212, 175, 55, 0.14);
+      padding-top: 12px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .product-card.bespoke-card .product-footer {
+      border-top-color: rgba(247, 223, 121, 0.25);
+    }
+
+    .product-price {
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    .product-actions {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      margin-inline-start: auto;
+    }
+
+    .btn-order-sm {
+      background: var(--gold);
+      color: #052023;
+      padding: 6px 13px;
+      border-radius: 18px;
+      text-decoration: none;
+      font-size: 0.83rem;
+      font-weight: 800;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .btn-order-sm:hover {
+      background: var(--gold-hover);
+      transform: translateY(-1px);
+    }
+
+    .product-card.bespoke-card .btn-order-sm {
+      background: linear-gradient(135deg, #f7df79 0%, #d4af37 100%);
+      box-shadow: 0 3px 12px rgba(212, 175, 55, 0.25);
+    }
+
+    /* من نحن والتواصل */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 22px;
+    }
+
+    .info-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .info-card h3 {
+      color: var(--gold);
+      margin-bottom: 10px;
+      font-size: 1.2rem;
+    }
+
+    .info-card p, .info-card li {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      margin-bottom: 8px;
+    }
+
+    .info-card ul {
+      list-style: none;
+    }
+
+    footer {
+      background: #041c1f;
+      border-top: 1px solid rgba(212, 175, 55, 0.22);
+      text-align: center;
+      padding: 24px 5%;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    footer span {
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 36px 16px;
+      background: var(--bg-card);
+      border-radius: 14px;
+      border: 1px dashed rgba(212, 175, 55, 0.35);
+      color: var(--text-muted);
+    }
+
+    .retry-btn {
+      margin-top: 12px;
+      background: var(--gold);
+      color: #052023;
+      border: none;
+      padding: 7px 18px;
+      border-radius: 20px;
+      font-weight: 800;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+
+    /* نافذة معاينة صور المنتج */
+    .gallery-modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.84);
+      z-index: 500;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .gallery-modal-backdrop.open {
+      display: flex;
+    }
+
+    .gallery-modal-card {
+      background: var(--bg-card);
+      border: 1px solid var(--gold);
+      border-radius: 16px;
+      max-width: 560px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+    }
+
+    .gallery-modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      gap: 10px;
+    }
+
+    .gallery-modal-top h3 {
+      color: var(--gold);
+      font-size: 1.1rem;
+      font-weight: 800;
+    }
+
+    .gallery-close-btn {
+      background: #062529;
+      color: var(--gold);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 50%;
+      width: 34px;
+      height: 34px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .gallery-main-img {
+      width: 100%;
+      height: 340px;
+      object-fit: cover;
+      border-radius: 12px;
+      background: #041d20;
+      border: 1px solid rgba(212, 175, 55, 0.25);
+    }
+
+    .gallery-thumbs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .gallery-thumb-btn {
+      width: 62px;
+      height: 62px;
+      padding: 0;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      background: #041d20;
+      cursor: pointer;
+    }
+
+    .gallery-thumb-btn.active {
+      border-color: var(--gold);
+    }
+
+    .gallery-thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="snowfallLayer" class="snowfall-layer" aria-hidden="true"></div>
+
+  <nav>
+    <div class="nav-left-group">
+      <a href="#top" class="nav-brand">
+        <span class="nav-logo-wrap">
+          <svg class="santa-hat-svg" viewBox="0 0 64 48" aria-hidden="true">
+            <path d="M8 36 C12 12, 34 6, 52 22 L44 36 Z" fill="#14532d" stroke="#d4af37" stroke-width="2.5"/>
+            <path d="M51 22 C58 24, 60 31, 56 36" fill="none" stroke="#d4af37" stroke-width="2.5" stroke-linecap="round"/>
+            <rect x="6" y="33" width="42" height="8" rx="4" fill="#f7df79" stroke="#b48c1e" stroke-width="1.5"/>
+            <circle cx="56" cy="36" r="5.5" fill="#f7df79" stroke="#b48c1e" stroke-width="1.5"/>
+          </svg>
+          <span class="nav-logo-box">
+            <img
+              src="logo.jpg"
+              alt="Lulu Fashion Logo"
+              loading="eager"
+              decoding="async"
+              onload="this.nextElementSibling.style.display='none'"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='inline'"
+            >
+            <span class="nav-logo-fallback">LF</span>
+          </span>
+        </span>
+        <span>Lulu Fashion</span>
+      </a>
+
+      <span class="year-2027-badge" title="إصدار 2027">
+        <span class="year-2027-dot"></span>
+        <span>2027</span>
+      </span>
+    </div>
+
+    <div class="nav-links">
+      <a href="#categories">الأقسام</a>
+      <a href="#products">المنتجات</a>
+      <a href="#about">من نحن</a>
+      <a href="#contact">تواصل معنا</a>
+      <a href="sales-rep.html">المندوب</a>
+      <a href="admin-dashboard.html">لوحة الأدمن</a>
+      <a href="order.html" class="btn-gold">اطلب الآن</a>
+    </div>
+  </nav>
+
+  <header id="top" class="hero">
+    <div class="hero-badge">✦ تشكيلة 2027 وأجواء الكريسماس — أناقة وجودة عالية ✦</div>
+    <h1>أهلاً بك في <span>لؤلؤ فاشون</span></h1>
+    <p>
+      وجهتك المميزة لفساتين السواريه، ملابس الأطفال، التيشيرتات والبناطيل، وملايات السرير بخامات مختارة بعناية وتفاصيل تليق بكل مناسبة.
+    </p>
+    <div class="hero-actions">
+      <a href="#products" class="btn-gold">تصفح المنتجات</a>
+      <a href="order.html" class="btn-ghost">تقديم طلب جديد</a>
+    </div>
+  </header>
+
+  <section id="categories" class="page-section alt-bg">
+    <div class="section-header">
+      <h2>أقسامنا المميزة</h2>
+      <p>اختر القسم المناسب لتصفية المنتجات والاطلاع على أحدث التصاميم</p>
+    </div>
+
+    <div class="categories-grid">
+      <div class="category-card" onclick="selectCategory('فساتين سواريه')">
+        <div class="category-icon">👗</div>
+        <h3>فساتين سواريه</h3>
+        <p>تصاميم راقية للسهرات والمناسبات الخاصة</p>
+      </div>
+
+      <div class="category-card" onclick="selectCategory('ملابس أطفال')">
+        <div class="category-icon">🧒</div>
+        <h3>ملابس أطفال</h3>
+        <p>خامات مريحة وعملية تناسب حركة الأطفال</p>
+      </div>
+
+      <div class="category-card" onclick="selectCategory('تيشيرتات وبناطيل')">
+        <div class="category-icon">👕</div>
+        <h3>تيشيرتات وبناطيل</h3>
+        <p>إطلالات كاجوال يومية بجودة وخياطة متقنة</p>
+      </div>
+
+      <div class="category-card" onclick="selectCategory('ملايات سرير')">
+        <div class="category-icon">🛏️</div>
+        <h3>ملايات سرير</h3>
+        <p>أطقم مريحة وألوان متجددة لغرف النوم</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="products" class="page-section">
+    <div class="section-header">
+      <h2>المنتجات والأعمال المتاحة</h2>
+      <p>يتم تحديث المعروض مباشرة من قاعدة البيانات</p>
+    </div>
+
+    <div class="filter-bar" id="filterBar">
+      <button type="button" class="filter-btn active" data-cat="ALL" onclick="filterProducts('ALL', this)">الكل</button>
+      <button type="button" class="filter-btn" data-cat="فساتين سواريه" onclick="filterProducts('فساتين سواريه', this)">فساتين سواريه</button>
+      <button type="button" class="filter-btn" data-cat="ملابس أطفال" onclick="filterProducts('ملابس أطفال', this)">ملابس أطفال</button>
+      <button type="button" class="filter-btn" data-cat="تيشيرتات وبناطيل" onclick="filterProducts('تيشيرتات وبناطيل', this)">تيشيرتات وبناطيل</button>
+      <button type="button" class="filter-btn" data-cat="ملايات سرير" onclick="filterProducts('ملايات سرير', this)">ملايات سرير</button>
+      <button type="button" class="filter-btn special-filter" data-cat="SPECIAL_BESPOKE" onclick="filterProducts('SPECIAL_BESPOKE', this)">✦ أعمال مميزة للتصميمات الحديثة</button>
+    </div>
+
+    <div class="products-grid" id="productsGrid">
+      <div class="empty-state">جاري تحميل المنتجات...</div>
+    </div>
+  </section>
+
+  <section id="about" class="page-section alt-bg">
+    <div class="section-header">
+      <h2>من نحن</h2>
+      <p>لؤلؤ فاشون — اهتمام بالتفاصيل، التزام بالمواعيد، وتجربة طلب سهلة</p>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-card">
+        <h3>رؤيتنا وجودتنا</h3>
+        <p>
+          نحرص في لؤلؤ فاشون على تقديم تشكيلة متنوعة تجمع بين الذوق العصري والخامة المريحة للأسرة والمنزل، مع متابعة دقيقة لكل طلب منذ استلامه وحتى وصوله.
+        </p>
+      </div>
+      <div class="info-card">
+        <h3>كيف تطلب بسهولة؟</h3>
+        <ul>
+          <li>• اختر الصنف المناسب من المعروض أو من صفحة الطلب.</li>
+          <li>• حدد الكمية والمقاس أو اللون وأدخل بيانات التواصل والعنوان.</li>
+          <li>• يتم تأكيد الطلب ومتابعته مباشرة مع فريق العمل والمندوب.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="page-section">
+    <div class="section-header">
+      <h2>تواصل معنا</h2>
+      <p>نسعد بتواصلكم واستفساراتكم في أي وقت</p>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-card">
+        <h3>بيانات التواصل المباشر</h3>
+        <ul>
+          <li>📞 رقم التواصل: <strong dir="ltr">01276577366</strong></li>
+          <li>📘 صفحة فيسبوك: <a href="https://www.facebook.com/profile.php?id=61569750557714" target="_blank" rel="noopener" style="color:var(--gold);">Lulu Fashion على فيسبوك</a></li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h3>إدارة ومتابعة الطلبات</h3>
+        <p>
+          يمكن لفريق العمل والمندوب متابعة الطلبات وتحديث حالاتها وإصدار بيانات الطلب بسهولة عبر صفحات النظام المخصصة.
+        </p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:10px;">
+          <a href="order.html" class="btn-gold">صفحة الطلب</a>
+          <a href="sales-rep.html" class="btn-outline-gold">صفحة المندوب</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    جميع الحقوق محفوظة &copy; 2027 <span>Lulu Fashion — لؤلؤ فاشون</span>
+  </footer>
+
+  <div id="galleryModal" class="gallery-modal-backdrop" onclick="closeGalleryModal()">
+    <div class="gallery-modal-card" onclick="event.stopPropagation()">
+      <div class="gallery-modal-top">
+        <h3 id="galleryModalTitle">معاينة صور الصنف</h3>
+        <button type="button" class="gallery-close-btn" onclick="closeGalleryModal()">✕</button>
+      </div>
+      <img id="galleryMainImg" src="" alt="" class="gallery-main-img" loading="eager" decoding="async" onerror="this.src='logo.jpg'">
+      <div id="galleryThumbs" class="gallery-thumbs"></div>
+    </div>
+  </div>
+
+  <div class="christmas-sleigh-track" aria-hidden="true">
+    <div class="sleigh-runner">
+      <svg width="260" height="44" viewBox="0 0 260 44">
+        <g fill="none" stroke="#f7df79" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <ellipse cx="42" cy="27" rx="11" ry="6" fill="#14532d"/>
+          <circle cx="55" cy="19" r="4" fill="#d4af37"/>
+          <path d="M54 15 L52 9 M55 15 L58 9"/>
+          <path d="M35 32 L32 40 M40 32 L40 40 M47 32 L49 40 M50 32 L53 40"/>
+          <ellipse cx="88" cy="27" rx="11" ry="6" fill="#14532d"/>
+          <circle cx="101" cy="19" r="4" fill="#d4af37"/>
+          <path d="M100 15 L98 9 M101 15 L104 9"/>
+          <path d="M81 32 L78 40 M86 32 L86 40 M93 32 L95 40 M96 32 L99 40"/>
+          <line x1="59" y1="21" x2="84" y2="21" stroke="#d4af37" stroke-dasharray="2 2"/>
+          <line x1="105" y1="21" x2="138" y2="25" stroke="#d4af37" stroke-dasharray="2 2"/>
+        </g>
+        <path d="M138 20 L186 20 L180 34 L144 34 Z" fill="#14532d" stroke="#f7df79" stroke-width="2"/>
+        <path d="M134 36 C144 41, 180 41, 192 34" fill="none" stroke="#f7df79" stroke-width="2.3" stroke-linecap="round"/>
+        <circle cx="162" cy="15" r="4.5" fill="#f7df79"/>
+        <path d="M156 12 L163 6 L169 12 Z" fill="#d4af37"/>
+        <circle cx="170" cy="11" r="2.2" fill="#f7df79"/>
+      </svg>
+    </div>
+  </div>
+
+  <script>
+    (function initChristmasDecor() {
+      const layer = document.getElementById("snowfallLayer");
+      if (!layer) return;
+      const count = 20;
+      const frag = document.createDocumentFragment();
+      for (let i = 0; i < count; i++) {
+        const flake = document.createElement("span");
+        flake.className = "snowflake";
+        flake.textContent = i % 3 === 0 ? "✦" : "❄";
+        flake.style.left = `${(i * 5) % 100}%`;
+        flake.style.fontSize = `${10 + (i % 4) * 4}px`;
+        flake.style.animationDuration = `${7 + (i % 6) * 2}s`;
+        flake.style.animationDelay = `${-(i % 7) * 1.4}s`;
+        frag.appendChild(flake);
+      }
+      layer.appendChild(frag);
+    })();
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").then((reg) => {
+          reg.update().catch(() => {});
+        }).catch(() => {});
+      });
+    }
+  </script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      getDocs,
+      onSnapshot
+    } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCVWpYpvVQl3LK7a9iO4MKd39gOlv4TOq4",
+      authDomain: "lulu-fashion-c9212.firebaseapp.com",
+      projectId: "lulu-fashion-c9212",
+      storageBucket: "lulu-fashion-c9212.appspot.com",
+      messagingSenderId: "868027855676",
+      appId: "1:868027855676:web:b5c7fe99421ca875282439"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    let allProducts = [];
+    let activeCategory = "ALL";
+    let productsMapById = {};
+    let hasLoadedOnce = false;
+
+    function isUnstocked(p) {
+      if (!p) return false;
+      if (p.trackStock === false) return true;
+      if (p.stock === null || p.stock === undefined || String(p.stock).trim() === "") return true;
+      return false;
+    }
+
+    function getImages(p) {
+      if (Array.isArray(p.images) && p.images.length) return p.images.filter(Boolean);
+      if (p.image) return [p.image];
+      return ["logo.jpg"];
+    }
+
+    function renderStockStatus(p) {
+      if (isUnstocked(p)) {
+        return `<div class="product-stock-line"><span class="stock-bespoke">✦ تصميم مميز بناء علي طلب العميل</span></div>`;
+      }
+      const st = Number(p.stock || 0);
+      if (st <= 0) {
+        return `<div class="product-stock-line stock-out">غير متوفر</div>`;
+      }
+      return `<div class="product-stock-line stock-available">متوفر</div>`;
+    }
+
+    function renderPriceElement(p) {
+      if (isUnstocked(p)) {
+        return "";
+      }
+      const priceText = (p.price !== undefined && p.price !== null && String(p.price).trim() !== "")
+        ? String(p.price).trim()
+        : "حسب الاتفاق";
+      return `<span class="product-price">${priceText}</span>`;
+    }
+
+    function getFilteredProducts() {
+      if (activeCategory === "ALL") {
+        return allProducts;
+      }
+      if (activeCategory === "SPECIAL_BESPOKE") {
+        return allProducts.filter(p => isUnstocked(p));
+      }
+      return allProducts.filter(p => (p.category || "") === activeCategory);
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("productsGrid");
+      const list = getFilteredProducts();
+
+      if (!list.length) {
+        const emptyMsg = activeCategory === "SPECIAL_BESPOKE"
+          ? "لا توجد أعمال مميزة للتصميمات الحديثة معروضة حالياً."
+          : "لا توجد منتجات معروضة في هذا القسم حالياً.";
+        grid.innerHTML = `<div class="empty-state">${emptyMsg}</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map((p) => {
+        const imgs = getImages(p);
+        const mainImg = imgs[0];
+        const bespokeOrder = isUnstocked(p);
+        const cardExtraClass = bespokeOrder ? "bespoke-card" : "";
+        const bespokeRibbon = bespokeOrder
+          ? `<span class="bespoke-ribbon">✦ تصميم خاص</span>`
+          : "";
+        const multiBadge = imgs.length > 1
+          ? `<span class="product-multi-badge">${imgs.length} صور</span>`
+          : "";
+
+        const queryParams = new URLSearchParams({
+          product: p.name || "",
+          category: p.category || "",
+          price: bespokeOrder ? "" : (p.price || "")
+        }).toString();
+
+        return `
+          <article class="product-card ${cardExtraClass}">
+            <div class="product-img-wrap">
+              ${bespokeRibbon}
+              ${multiBadge}
+              <img
+                src="${mainImg}"
+                alt="${(p.name || "منتج").replace(/"/g, "&quot;")}"
+                loading="lazy"
+                decoding="async"
+                onerror="this.src='logo.jpg'"
+              >
+            </div>
+            <div class="product-body">
+              <div>
+                <div class="product-cat">${p.category || "عام"}</div>
+                <h3 class="product-title">${p.name || "منتج بدون اسم"}</h3>
+                <p class="product-desc">${p.description || "خامة مميزة وتفاصيل أنيقة من لؤلؤ فاشون."}</p>
+                ${renderStockStatus(p)}
+              </div>
+              <div class="product-footer">
+                ${renderPriceElement(p)}
+                <div class="product-actions">
+                  ${imgs.length > 1 ? `<button type="button" class="btn-outline-gold" onclick="openGalleryModal('${p.id}')">الصور</button>` : ""}
+                  <a href="order.html?${queryParams}" class="btn-order-sm">اطلب الآن</a>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function applyProductsDocs(docs) {
+      hasLoadedOnce = true;
+      allProducts = [];
+      productsMapById = {};
+      docs.forEach((docSnap) => {
+        const item = { id: docSnap.id, ...docSnap.data() };
+        allProducts.push(item);
+        productsMapById[docSnap.id] = item;
+      });
+      renderProducts();
+    }
+
+    window.filterProducts = function(cat, btnEl) {
+      activeCategory = cat;
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      renderProducts();
+    };
+
+    window.selectCategory = function(cat) {
+      const targetBtn = Array.from(document.querySelectorAll(".filter-btn"))
+        .find(b => b.dataset.cat === cat);
+      filterProducts(cat, targetBtn || null);
+      document.getElementById("products").scrollIntoView({ behavior: "smooth" });
+    };
+
+    window.openGalleryModal = function(prodId) {
+      const p = productsMapById[prodId];
+      if (!p) return;
+      const imgs = getImages(p);
+      document.getElementById("galleryModalTitle").textContent = p.name || "معاينة الصور";
+      const mainImg = document.getElementById("galleryMainImg");
+      mainImg.src = imgs[0];
+
+      const thumbsEl = document.getElementById("galleryThumbs");
+      thumbsEl.innerHTML = imgs.map((src, idx) => `
+        <button
+          type="button"
+          class="gallery-thumb-btn ${idx === 0 ? "active" : ""}"
+          onclick="switchGalleryImage('${src.replace(/'/g, "\\'")}', this)"
+        >
+          <img src="${src}" alt="صورة ${idx + 1}" loading="eager" decoding="async" onerror="this.src='logo.jpg'">
+        </button>
+      `).join("");
+
+      document.getElementById("galleryModal").classList.add("open");
+    };
+
+    window.switchGalleryImage = function(src, btnEl) {
+      document.getElementById("galleryMainImg").src = src;
+      document.querySelectorAll(".gallery-thumb-btn").forEach(b => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+    };
+
+    window.closeGalleryModal = function() {
+      document.getElementById("galleryModal").classList.remove("open");
+    };
+
+    window.reloadProductsNow = async function() {
+      const grid = document.getElementById("productsGrid");
+      grid.innerHTML = `<div class="empty-state">جاري تحميل المنتجات...</div>`;
+      try {
+        const snap = await getDocs(collection(db, "products"));
+        applyProductsDocs(snap.docs);
+      } catch (err) {
+        console.error("Firestore getDocs error:", err);
+        grid.innerHTML = `
+          <div class="empty-state">
+            <div>تعذر قراءة المنتجات من قاعدة البيانات (${err.code || "خطأ اتصال"}).</div>
+            <button type="button" class="retry-btn" onclick="reloadProductsNow()">إعادة المحاولة</button>
+          </div>
+        `;
+      }
+    };
+
+    setTimeout(() => {
+      if (!hasLoadedOnce) {
+        const grid = document.getElementById("productsGrid");
+        if (grid && grid.textContent.includes("جاري تحميل المنتجات")) {
+          grid.innerHTML = `
+            <div class="empty-state">
+              <div>استغرق تحميل المنتجات وقتاً أطول من المعتاد. تأكد من الاتصال بالإنترنت أو تحديث الصفحة.</div>
+              <button type="button" class="retry-btn" onclick="reloadProductsNow()">إعادة تحميل المنتجات</button>
+            </div>
+          `;
+        }
+      }
+    }, 8000);
+
+    reloadProductsNow();
+
+    onSnapshot(collection(db, "products"), (snap) => {
+      applyProductsDocs(snap.docs);
+    }, (err) => {
+      console.error("Firestore onSnapshot error:", err);
+      if (!hasLoadedOnce) {
+        document.getElementById("productsGrid").innerHTML = `
+          <div class="empty-state">
+            <div>تعذر تحميل المنتجات حالياً (${err.code || "خطأ اتصال"}).</div>
+            <button type="button" class="retry-btn" onclick="reloadProductsNow()">إعادة المحاولة</button>
+          </div>
+        `;
+      }
+    });
+  </script>
+</body>
+</html>
