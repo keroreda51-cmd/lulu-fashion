@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة الأدمن | Lulu Fashion — لؤلؤ فاشون 2027</title>
+  <link rel="manifest" href="manifest.json" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #062529;
+      --bg-darker: #04191c;
+      --bg-section: #082e33;
+      --bg-card: #0c3b41;
+      --gold: #d4af37;
+      --gold-light: #f7df79;
+      --gold-hover: #e5c454;
+      --text-light: #f3f7f7;
+      --text-muted: #9fb8bc;
+      --border-gold: rgba(212, 175, 55, 0.25);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+
+    body {
+      background: var(--bg-dark);
+      color: var(--text-light);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    nav.main-navbar {
+      background: rgba(4, 25, 28, 0.97);
+      border-bottom: 1px solid var(--border-gold);
+      padding: 12px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 150;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 1.15rem;
+    }
+
+    .nav-logo-box {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      background: #041c1f;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-logo-box img { width: 100%; height: 100%; object-fit: cover; }
+
+    .nav-menu { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .nav-item-link {
+      color: var(--text-light);
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      transition: all 0.2s;
+    }
+
+    .nav-item-link:hover, .nav-item-link.active-pill {
+      background: rgba(212, 175, 55, 0.16);
+      color: var(--gold);
+    }
+
+    .dashboard-container {
+      max-width: 1180px;
+      margin: 28px auto 60px;
+      padding: 0 5%;
+    }
+
+    .dash-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .dash-header h1 {
+      color: var(--gold);
+      font-size: clamp(1.45rem, 3vw, 2.1rem);
+      font-weight: 800;
+    }
+
+    .dash-header p { color: var(--text-muted); font-size: 0.9rem; }
+
+    .auth-card, .panel-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 18px;
+      padding: 22px;
+      margin-bottom: 24px;
+    }
+
+    .auth-card { max-width: 440px; margin: 48px auto; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .form-group { margin-bottom: 14px; }
+
+    .form-group label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text-light);
+    }
+
+    .form-control {
+      width: 100%;
+      background: #07292e;
+      border: 1px solid var(--border-gold);
+      border-radius: 12px;
+      padding: 9px 13px;
+      color: var(--text-light);
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .form-control:focus { border-color: var(--gold); }
+
+    textarea.form-control { min-height: 78px; resize: vertical; }
+
+    .bespoke-box {
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid rgba(247, 223, 121, 0.45);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .bespoke-box label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--gold-light);
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #052023;
+      padding: 9px 20px;
+      border-radius: 22px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-gold:hover { background: var(--gold-hover); }
+
+    .btn-outline-sm {
+      background: transparent;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: 5px 11px;
+      border-radius: 16px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-outline-sm:hover { background: var(--gold); color: #052023; }
+
+    .btn-danger-sm {
+      background: rgba(185, 28, 28, 0.22);
+      color: #fca5a5;
+      border: 1px solid rgba(248, 113, 113, 0.5);
+      padding: 5px 11px;
+      border-radius: 16px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tabs-bar {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: var(--bg-card);
+      color: var(--text-light);
+      border: 1px solid var(--border-gold);
+      padding: 8px 18px;
+      border-radius: 20px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--gold);
+      color: #052023;
+      border-color: var(--gold);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 14px;
+      border: 1px solid rgba(212, 175, 55, 0.18);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+      background: #07292e;
+    }
+
+    th, td {
+      padding: 11px 12px;
+      text-align: right;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.12);
+      font-size: 0.86rem;
+      vertical-align: middle;
+    }
+
+    th {
+      background: #041d20;
+      color: var(--gold-light);
+      font-weight: 800;
+    }
+
+    .badge-bespoke {
+      display: inline-block;
+      background: rgba(212, 175, 55, 0.14);
+      color: var(--gold-light);
+      border: 1px solid rgba(247, 223, 121, 0.45);
+      border-radius: 8px;
+      padding: 2px 8px;
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+
+    .badge-stock {
+      display: inline-block;
+      background: rgba(20, 83, 45, 0.45);
+      color: #86efac;
+      border: 1px solid rgba(74, 222, 128, 0.4);
+      border-radius: 8px;
+      padding: 2px 8px;
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+
+    .msg-box {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="main-navbar">
+    <a href="index.html" class="nav-brand">
+      <span class="nav-logo-box"><img src="logo.jpg" alt="Lulu Fashion" onerror="this.style.display='none'"></span>
+      <span>Lulu Fashion — الإدارة</span>
+    </a>
+    <div class="nav-menu">
+      <a href="index.html" class="nav-item-link">الرئيسية</a>
+      <a href="shop.html" class="nav-item-link">المتجر</a>
+      <a href="blog.html" class="nav-item-link">المدونة</a>
+      <a href="order.html" class="nav-item-link">إتمام الطلب</a>
+      <a href="sales-rep.html" class="nav-item-link">المندوب</a>
+      <a href="admin-dashboard.html" class="nav-item-link active-pill">لوحة الأدمن</a>
+    </div>
+  </nav>
+
+  <!-- شاشة تسجيل الدخول -->
+  <div id="loginSection" class="auth-card">
+    <h2 style="color:var(--gold); text-align:center; margin-bottom:14px;">تسجيل دخول الإدارة</h2>
+    <form id="loginForm">
+      <div class="form-group">
+        <label for="loginEmail">البريد الإلكتروني</label>
+        <input type="email" id="loginEmail" class="form-control" required placeholder="admin@example.com">
+      </div>
+      <div class="form-group">
+        <label for="loginPassword">كلمة المرور</label>
+        <input type="password" id="loginPassword" class="form-control" required placeholder="••••••••">
+      </div>
+      <button type="submit" class="btn-gold" style="width:100%;">دخول</button>
+      <div id="loginMsg" class="msg-box"></div>
+    </form>
+  </div>
+
+  <!-- لوحة التحكم بعد الدخول -->
+  <main id="dashboardSection" class="dashboard-container" style="display:none;">
+    <div class="dash-header">
+      <div>
+        <h1>لوحة إدارة لؤلؤ فاشون — 2027</h1>
+        <p>إدارة الأصناف الجاهزة وأعمال «تصميم مميز بناء علي طلب العميل» ومتابعة الطلبات</p>
+      </div>
+      <button type="button" class="btn-outline-sm" onclick="logoutAdmin()">تسجيل الخروج</button>
+    </div>
+
+    <div class="tabs-bar">
+      <button type="button" class="tab-btn active" id="tabProductsBtn" onclick="switchTab('products')">إدارة المنتجات والتصميمات</button>
+      <button type="button" class="tab-btn" id="tabOrdersBtn" onclick="switchTab('orders')">متابعة الطلبات</button>
+    </div>
+
+    <!-- تبويب المنتجات -->
+    <section id="productsTab">
+      <div class="panel-card">
+        <h2 id="productFormTitle" style="color:var(--gold-light); margin-bottom:14px;">إضافة صنف جديد</h2>
+
+        <form id="productForm">
+          <input type="hidden" id="editingProductId" value="">
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="prodName">اسم الصنف / الموديل *</label>
+              <input type="text" id="prodName" class="form-control" required placeholder="مثال: فستان سواريه لؤلؤي">
+            </div>
+
+            <div class="form-group">
+              <label for="prodCategory">القسم *</label>
+              <select id="prodCategory" class="form-control" required>
+                <option value="فساتين سواريه">فساتين سواريه</option>
+                <option value="ملابس أطفال">ملابس أطفال</option>
+                <option value="تيشيرتات وبناطيل">تيشيرتات وبناطيل</option>
+                <option value="ملايات سرير">ملايات سرير</option>
+              </select>
+            </div>
+
+            <div class="form-group" id="priceGroup">
+              <label for="prodPrice">السعر (للأصناف المسعّرة)</label>
+              <input type="text" id="prodPrice" class="form-control" placeholder="مثال: 1200 جنيه">
+            </div>
+
+            <div class="form-group" id="stockGroup">
+              <label for="prodStock">الكمية المتاحة في المخزون</label>
+              <input type="number" id="prodStock" class="form-control" min="0" placeholder="مثال: 10">
+            </div>
+          </div>
+
+          <div class="bespoke-box">
+            <label for="isBespokeCheck">
+              <input type="checkbox" id="isBespokeCheck" onchange="toggleBespokeFields()">
+              <span>✦ تصميم مميز بناء علي طلب العميل (بدون كمية وبدون سعر — يظهر في قسم التصميمات الحديثة)</span>
+            </label>
+            <span style="font-size:0.8rem; color:var(--text-muted);">يُضبط trackStock تلقائياً على false</span>
+          </div>
+
+          <div class="form-group">
+            <label for="prodImages">روابط الصور (رابط واحد أو عدة روابط مفصولة بفاصلة أو سطر جديد)</label>
+            <textarea id="prodImages" class="form-control" placeholder="https://... أو صورة.jpg"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="prodDesc">الوصف والتفاصيل</label>
+            <textarea id="prodDesc" class="form-control" placeholder="وصف الخامة أو التفاصيل..."></textarea>
+          </div>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="submit" id="saveProductBtn" class="btn-gold">حفظ الصنف</button>
+            <button type="button" class="btn-outline-sm" onclick="resetProductForm()">تفريغ النموذج</button>
+          </div>
+          <div id="productFormMsg" class="msg-box"></div>
+        </form>
+      </div>
+
+      <div class="panel-card">
+        <h2 style="color:var(--gold-light); margin-bottom:14px;">قائمة الأصناف الحالية</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>الاسم</th>
+                <th>القسم</th>
+                <th>النوع / المخزون</th>
+                <th>السعر</th>
+                <th>إجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="adminProductsBody">
+              <tr><td colspan="5">جاري التحميل...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- تبويب الطلبات -->
+    <section id="ordersTab" style="display:none;">
+      <div class="panel-card">
+        <h2 style="color:var(--gold-light); margin-bottom:14px;">الطلبات الواردة</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>العميل</th>
+                <th>الهاتف والمدينة</th>
+                <th>الأصناف المطلوبة</th>
+                <th>ملاحظات المقاسات / التفصيل</th>
+                <th>الحالة</th>
+              </tr>
+            </thead>
+            <tbody id="adminOrdersBody">
+              <tr><td colspan="5">جاري التحميل...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+    import {
+      getFirestore, collection, addDoc, updateDoc, deleteDoc, doc,
+      onSnapshot, serverTimestamp, query, orderBy
+    } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCVWpYpvVQl3LK7a9iO4MKd39gOlv4TOq4",
+      authDomain: "lulu-fashion-c9212.firebaseapp.com",
+      projectId: "lulu-fashion-c9212",
+      storageBucket: "lulu-fashion-c9212.appspot.com",
+      messagingSenderId: "868027855676",
+      appId: "1:868027855676:web:b5c7fe99421ca875282439"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    let productsCache = {};
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        document.getElementById("loginSection").style.display = "none";
+        document.getElementById("dashboardSection").style.display = "block";
+        listenProducts();
+        listenOrders();
+      } else {
+        document.getElementById("loginSection").style.display = "block";
+        document.getElementById("dashboardSection").style.display = "none";
+      }
+    });
+
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById("loginMsg");
+      msg.textContent = "جاري تسجيل الدخول...";
+      try {
+        await signInWithEmailAndPassword(
+          auth,
+          document.getElementById("loginEmail").value.trim(),
+          document.getElementById("loginPassword").value
+        );
+        msg.textContent = "";
+      } catch (err) {
+        msg.textContent = "بيانات الدخول غير صحيحة أو تعذر الاتصال.";
+      }
+    });
+
+    window.logoutAdmin = () => signOut(auth);
+
+    window.switchTab = (tab) => {
+      document.getElementById("productsTab").style.display = tab === "products" ? "block" : "none";
+      document.getElementById("ordersTab").style.display = tab === "orders" ? "block" : "none";
+      document.getElementById("tabProductsBtn").classList.toggle("active", tab === "products");
+      document.getElementById("tabOrdersBtn").classList.toggle("active", tab === "orders");
+    };
+
+    window.toggleBespokeFields = () => {
+      const checked = document.getElementById("isBespokeCheck").checked;
+      document.getElementById("priceGroup").style.display = checked ? "none" : "block";
+      document.getElementById("stockGroup").style.display = checked ? "none" : "block";
+      if (checked) {
+        document.getElementById("prodPrice").value = "";
+        document.getElementById("prodStock").value = "";
+      }
+    };
+
+    window.resetProductForm = () => {
+      document.getElementById("editingProductId").value = "";
+      document.getElementById("productFormTitle").textContent = "إضافة صنف جديد";
+      document.getElementById("productForm").reset();
+      document.getElementById("isBespokeCheck").checked = false;
+      toggleBespokeFields();
+      document.getElementById("productFormMsg").textContent = "";
+    };
+
+    window.editProduct = (id) => {
+      const p = productsCache[id];
+      if (!p) return;
+      document.getElementById("editingProductId").value = id;
+      document.getElementById("productFormTitle").textContent = `تعديل الصنف: ${p.name || ""}`;
+      document.getElementById("prodName").value = p.name || "";
+      document.getElementById("prodCategory").value = p.category || "فساتين سواريه";
+      document.getElementById("prodDesc").value = p.description || "";
+
+      const imgs = Array.isArray(p.images) ? p.images : (p.image ? [p.image] : []);
+      document.getElementById("prodImages").value = imgs.join("\n");
+
+      const isBespoke = (p.trackStock === false) || (p.stock === null || p.stock === undefined || String(p.stock).trim() === "");
+      document.getElementById("isBespokeCheck").checked = isBespoke;
+      toggleBespokeFields();
+
+      if (!isBespoke) {
+        document.getElementById("prodPrice").value = p.price || "";
+        document.getElementById("prodStock").value = p.stock ?? "";
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    window.deleteProduct = async (id) => {
+      if (!confirm("هل أنت متأكد من حذف هذا الصنف؟")) return;
+      await deleteDoc(doc(db, "products", id));
+    };
+
+    document.getElementById("productForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById("productFormMsg");
+      const editId = document.getElementById("editingProductId").value.trim();
+      const isBespoke = document.getElementById("isBespokeCheck").checked;
+
+      const rawImgs = document.getElementById("prodImages").value
+        .split(/[\n,]+/)
+        .map(s => s.trim())
+        .filter(Boolean);
+
+      const payload = {
+        name: document.getElementById("prodName").value.trim(),
+        category: document.getElementById("prodCategory").value,
+        description: document.getElementById("prodDesc").value.trim(),
+        images: rawImgs.length ? rawImgs : ["logo.jpg"],
+        image: rawImgs.length ? rawImgs[0] : "logo.jpg",
+        updatedAt: serverTimestamp()
+      };
+
+      if (isBespoke) {
+        payload.trackStock = false;
+        payload.stock = null;
+        payload.price = "";
+      } else {
+        const stockVal = document.getElementById("prodStock").value.trim();
+        payload.trackStock = true;
+        payload.stock = stockVal === "" ? 0 : Number(stockVal);
+        payload.price = document.getElementById("prodPrice").value.trim();
+      }
+
+      try {
+        if (editId) {
+          await updateDoc(doc(db, "products", editId), payload);
+          msg.textContent = "تم تحديث الصنف بنجاح.";
+        } else {
+          payload.createdAt = serverTimestamp();
+          await addDoc(collection(db, "products"), payload);
+          msg.textContent = "تمت إضافة الصنف بنجاح.";
+        }
+        resetProductForm();
+      } catch (err) {
+        console.error(err);
+        msg.textContent = "حدث خطأ أثناء حفظ الصنف.";
+      }
+    });
+
+    function listenProducts() {
+      onSnapshot(collection(db, "products"), (snap) => {
+        const tbody = document.getElementById("adminProductsBody");
+        productsCache = {};
+        if (snap.empty) {
+          tbody.innerHTML = `<tr><td colspan="5">لا توجد أصناف مسجلة بعد.</td></tr>`;
+          return;
+        }
+        const rows = [];
+        snap.forEach((d) => {
+          const p = { id: d.id, ...d.data() };
+          productsCache[d.id] = p;
+          const isBespoke = (p.trackStock === false) || (p.stock === null || p.stock === undefined || String(p.stock).trim() === "");
+          const stockBadge = isBespoke
+            ? `<span class="badge-bespoke">✦ تصميم مميز بناء علي طلب العميل</span>`
+            : `<span class="badge-stock">مخزون: ${Number(p.stock || 0)}</span>`;
+          const priceCell = isBespoke ? "—" : (p.price || "حسب الاتفاق");
+
+          rows.push(`
+            <tr>
+              <td><strong>${p.name || ""}</strong></td>
+              <td>${p.category || ""}</td>
+              <td>${stockBadge}</td>
+              <td>${priceCell}</td>
+              <td>
+                <button type="button" class="btn-outline-sm" onclick="editProduct('${d.id}')">تعديل</button>
+                <button type="button" class="btn-danger-sm" onclick="deleteProduct('${d.id}')">حذف</button>
+              </td>
+            </tr>
+          `);
+        });
+        tbody.innerHTML = rows.join("");
+      });
+    }
+
+    function listenOrders() {
+      const qOrders = query(collection(db, "orders"), orderBy("createdAt", "desc"));
+      onSnapshot(qOrders, (snap) => {
+        const tbody = document.getElementById("adminOrdersBody");
+        if (snap.empty) {
+          tbody.innerHTML = `<tr><td colspan="5">لا توجد طلبات واردة حالياً.</td></tr>`;
+          return;
+        }
+        const rows = [];
+        snap.forEach((d) => {
+          const o = d.data();
+          const itemsText = o.itemsSummary
+            || (Array.isArray(o.items) ? o.items.map(i => `${i.name} ×${i.qty || 1}`).join(" | ") : "")
+            || o.productName
+            || "—";
+          rows.push(`
+            <tr>
+              <td><strong>${o.customerName || "—"}</strong></td>
+              <td>${o.customerPhone || ""}<br><span style="color:var(--text-muted); font-size:0.78rem;">${o.customerCity || ""} - ${o.customerAddress || ""}</span></td>
+              <td>${itemsText}</td>
+              <td>${o.notes || "—"}</td>
+              <td><span class="badge-stock">${o.status || "جديد"}</span></td>
+            </tr>
+          `);
+        });
+        tbody.innerHTML = rows.join("");
+      });
+    }
+  </script>
+</body>
+</html>

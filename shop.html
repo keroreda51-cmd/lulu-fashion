@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>المتجر | Lulu Fashion — لؤلؤ فاشون 2027</title>
+  <link rel="manifest" href="manifest.json" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #062529;
+      --bg-darker: #04191c;
+      --bg-section: #082e33;
+      --bg-card: #0c3b41;
+      --gold: #d4af37;
+      --gold-light: #f7df79;
+      --gold-hover: #e5c454;
+      --text-light: #f3f7f7;
+      --text-muted: #9fb8bc;
+      --border-gold: rgba(212, 175, 55, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    body {
+      background: var(--bg-dark);
+      color: var(--text-light);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 56px;
+    }
+
+    .top-promo-bar {
+      background: linear-gradient(90deg, #0b4636 0%, #041c1f 50%, #0b4636 100%);
+      border-bottom: 1px solid var(--border-gold);
+      color: var(--gold-light);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 7px 5%;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      text-align: center;
+    }
+
+    nav.main-navbar {
+      background: rgba(4, 25, 28, 0.97);
+      border-bottom: 1px solid var(--border-gold);
+      padding: 12px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 150;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 1.2rem;
+    }
+
+    .nav-logo-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      background: #041c1f;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-item-link {
+      color: var(--text-light);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 6px 13px;
+      border-radius: 999px;
+      transition: all 0.2s;
+    }
+
+    .nav-item-link:hover,
+    .nav-item-link.active-pill {
+      background: rgba(212, 175, 55, 0.16);
+      color: var(--gold);
+    }
+
+    .cart-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--gold);
+      color: var(--text-light);
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 0.84rem;
+    }
+
+    .cart-count-badge {
+      background: var(--gold);
+      color: #052023;
+      border-radius: 999px;
+      padding: 1px 8px;
+      font-size: 0.76rem;
+    }
+
+    .shop-hero {
+      padding: 36px 5% 24px;
+      background: radial-gradient(circle at top right, rgba(20, 83, 45, 0.32), transparent 55%);
+      text-align: center;
+    }
+
+    .shop-hero h1 {
+      font-size: clamp(1.6rem, 3.4vw, 2.5rem);
+      font-weight: 800;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .shop-hero p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    .shop-controls-bar {
+      padding: 0 5% 26px;
+      display: flex;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 240px;
+      max-width: 420px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 999px;
+      padding: 9px 18px;
+      color: var(--text-light);
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .search-box:focus {
+      border-color: var(--gold);
+    }
+
+    .sort-select {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 999px;
+      padding: 9px 16px;
+      color: var(--text-light);
+      font-size: 0.86rem;
+      font-weight: 700;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .filter-bar {
+      padding: 0 5% 26px;
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background: var(--bg-card);
+      color: var(--text-light);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      padding: 7px 16px;
+      border-radius: 20px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--gold);
+      color: #052023;
+      border-color: var(--gold);
+    }
+
+    .filter-btn.special-filter {
+      border-color: rgba(247, 223, 121, 0.6);
+      color: var(--gold-light);
+    }
+
+    .filter-btn.special-filter.active,
+    .filter-btn.special-filter:hover {
+      background: linear-gradient(135deg, #d4af37 0%, #e5c454 100%);
+      color: #052023;
+    }
+
+    .shop-container {
+      padding: 0 5% 56px;
+      flex: 1;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 22px;
+    }
+
+    .product-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+    }
+
+    .product-card.bespoke-card {
+      background: linear-gradient(170deg, #104950 0%, #093237 62%, #07282c 100%);
+      border: 1.5px solid rgba(247, 223, 121, 0.6);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(247, 223, 121, 0.22);
+    }
+
+    .product-img-wrap {
+      position: relative;
+      height: 270px;
+      background: #041d20;
+      overflow: hidden;
+    }
+
+    .product-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .bespoke-ribbon {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: linear-gradient(135deg, rgba(11, 70, 54, 0.95), rgba(6, 37, 41, 0.95));
+      color: var(--gold-light);
+      border: 1px solid rgba(247, 223, 121, 0.75);
+      border-radius: 999px;
+      padding: 3px 11px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      z-index: 2;
+    }
+
+    .product-multi-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(4, 24, 27, 0.88);
+      color: var(--gold);
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      z-index: 2;
+    }
+
+    .quick-view-float-btn {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      background: rgba(4, 24, 27, 0.9);
+      color: var(--gold-light);
+      border: 1px solid var(--gold);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      z-index: 2;
+    }
+
+    .product-body {
+      padding: 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .product-cat {
+      font-size: 0.78rem;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .product-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      margin: 3px 0 6px;
+    }
+
+    .product-desc {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .product-stock-line {
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-top: 8px;
+    }
+
+    .stock-available { color: #4ade80; }
+    .stock-out { color: #f87171; }
+
+    .stock-bespoke {
+      display: inline-block;
+      color: var(--gold-light);
+      background: rgba(212, 175, 55, 0.13);
+      border: 1px solid rgba(247, 223, 121, 0.4);
+      border-radius: 10px;
+      padding: 5px 10px;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .product-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid rgba(212, 175, 55, 0.16);
+      padding-top: 12px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .product-price {
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    .product-actions {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      margin-inline-start: auto;
+    }
+
+    .btn-outline-gold {
+      background: transparent;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: 6px 12px;
+      border-radius: 18px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-outline-gold:hover {
+      background: var(--gold);
+      color: #052023;
+    }
+
+    .btn-order-sm {
+      background: var(--gold);
+      color: #052023;
+      padding: 6px 13px;
+      border-radius: 18px;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .btn-order-sm:hover {
+      background: var(--gold-hover);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 36px 16px;
+      background: var(--bg-card);
+      border-radius: 14px;
+      border: 1px dashed rgba(212, 175, 55, 0.35);
+      color: var(--text-muted);
+    }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      z-index: 500;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--bg-card);
+      border: 1px solid var(--gold);
+      border-radius: 18px;
+      max-width: 600px;
+      width: 100%;
+      padding: 22px;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      gap: 10px;
+    }
+
+    .modal-top h3 {
+      color: var(--gold);
+      font-size: 1.12rem;
+      font-weight: 800;
+    }
+
+    .close-circle-btn {
+      background: var(--bg-dark);
+      color: var(--gold);
+      border: 1px solid var(--border-gold);
+      border-radius: 50%;
+      width: 34px;
+      height: 34px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .gallery-main-img {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      border-radius: 12px;
+      background: #041d20;
+      border: 1px solid var(--border-gold);
+    }
+
+    .gallery-thumbs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .gallery-thumb-btn {
+      width: 58px;
+      height: 58px;
+      padding: 0;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      background: #041d20;
+      cursor: pointer;
+    }
+
+    .gallery-thumb-btn.active {
+      border-color: var(--gold);
+    }
+
+    .gallery-thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .cart-drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      z-index: 520;
+      justify-content: flex-end;
+    }
+
+    .cart-drawer-backdrop.open {
+      display: flex;
+    }
+
+    .cart-drawer {
+      width: min(390px, 100%);
+      height: 100%;
+      background: #07292e;
+      border-right: 1px solid var(--gold);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .cart-items-list {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cart-row {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #052023;
+      padding: 10px 20px;
+      border-radius: 25px;
+      font-weight: 800;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    footer {
+      background: var(--bg-darker);
+      border-top: 1px solid var(--border-gold);
+      text-align: center;
+      padding: 20px 5%;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+    }
+
+    footer span {
+      color: var(--gold);
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-promo-bar">
+    <span>★ متجر لؤلؤ فاشون المتكامل — تشكيلة 2027 ★</span>
+    <span>★ فساتين سواريه وتفصيل خاص حسب الطلب ★</span>
+    <span>★ ملابس أطفال وكاجوال وملايات سرير ★</span>
+  </div>
+
+  <nav class="main-navbar">
+    <a href="index.html" class="nav-brand">
+      <span class="nav-logo-box">
+        <img src="logo.jpg" alt="Lulu Fashion" onerror="this.style.display='none'">
+      </span>
+      <span>Lulu Fashion</span>
+    </a>
+
+    <div class="nav-menu">
+      <a href="index.html" class="nav-item-link">الرئيسية</a>
+      <a href="shop.html" class="nav-item-link active-pill">المتجر</a>
+      <a href="index.html#about" class="nav-item-link">معلومات عنا</a>
+      <a href="index.html#contact" class="nav-item-link">اتصل بنا</a>
+      <a href="blog.html" class="nav-item-link">المدونة</a>
+      <a href="order.html" class="nav-item-link">صفحة الطلب</a>
+    </div>
+
+    <button type="button" class="cart-pill-btn" onclick="openCartDrawer()">
+      <span>🛒</span>
+      <span id="navCartTotal">EGP 0</span>
+      <span class="cart-count-badge" id="navCartCount">0</span>
+    </button>
+  </nav>
+
+  <header class="shop-hero">
+    <h1>متجر لؤلؤ فاشون</h1>
+    <p>تصفح جميع الأصناف الجاهزة وأعمال التصميمات الحديثة بالطلب</p>
+  </header>
+
+  <div class="shop-controls-bar">
+    <input type="text" id="shopSearchInput" class="search-box" placeholder="ابحث باسم الموديل أو القسم أو الوصف..." oninput="onSearchChange(this.value)">
+    <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+      <span id="resultsCounter" style="color:var(--text-muted); font-size:0.86rem; font-weight:700;"></span>
+      <select id="shopSortSelect" class="sort-select" onchange="onSortChange(this.value)">
+        <option value="default">الترتيب الافتراضي</option>
+        <option value="price-asc">السعر: من الأقل للأعلى (للأصناف المسعّرة)</option>
+        <option value="price-desc">السعر: من الأعلى للأقل (للأصناف المسعّرة)</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="filter-bar" id="filterBar">
+    <button type="button" class="filter-btn active" data-cat="ALL" onclick="filterProducts('ALL', this)">الكل</button>
+    <button type="button" class="filter-btn" data-cat="فساتين سواريه" onclick="filterProducts('فساتين سواريه', this)">فساتين سواريه</button>
+    <button type="button" class="filter-btn" data-cat="ملابس أطفال" onclick="filterProducts('ملابس أطفال', this)">ملابس أطفال</button>
+    <button type="button" class="filter-btn" data-cat="تيشيرتات وبناطيل" onclick="filterProducts('تيشيرتات وبناطيل', this)">تيشيرتات وبناطيل</button>
+    <button type="button" class="filter-btn" data-cat="ملايات سرير" onclick="filterProducts('ملايات سرير', this)">ملايات سرير</button>
+    <button type="button" class="filter-btn special-filter" data-cat="SPECIAL_BESPOKE" onclick="filterProducts('SPECIAL_BESPOKE', this)">✦ أعمال مميزة للتصميمات الحديثة</button>
+  </div>
+
+  <main class="shop-container">
+    <div class="products-grid" id="productsGrid">
+      <div class="empty-state">جاري تحميل منتجات المتجر...</div>
+    </div>
+  </main>
+
+  <footer>
+    جميع الحقوق محفوظة &copy; 2027 <span>Lulu Fashion — لؤلؤ فاشون</span>
+  </footer>
+
+  <!-- نافذة المعاينة السريعة -->
+  <div id="galleryModal" class="modal-backdrop" onclick="closeGalleryModal()">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div class="modal-top">
+        <h3 id="galleryModalTitle">معاينة الصنف</h3>
+        <button type="button" class="close-circle-btn" onclick="closeGalleryModal()">✕</button>
+      </div>
+      <img id="galleryMainImg" src="" alt="" class="gallery-main-img" onerror="this.src='logo.jpg'">
+      <div id="galleryThumbs" class="gallery-thumbs"></div>
+      <div id="galleryModalDetails" style="margin-top:14px;"></div>
+    </div>
+  </div>
+
+  <!-- السلة الجانبية -->
+  <div id="cartDrawerBackdrop" class="cart-drawer-backdrop" onclick="closeCartDrawer()">
+    <div class="cart-drawer" onclick="event.stopPropagation()">
+      <div class="modal-top" style="margin-bottom:0;">
+        <h3>🛒 سلة الطلبات</h3>
+        <button type="button" class="close-circle-btn" onclick="closeCartDrawer()">✕</button>
+      </div>
+      <div id="cartItemsList" class="cart-items-list"></div>
+      <div style="border-top:1px solid var(--border-gold); padding-top:12px;">
+        <div style="display:flex; justify-content:space-between; margin-bottom:10px; font-weight:800;">
+          <span>إجمالي الأصناف المسعّرة:</span>
+          <span id="drawerCartTotal" style="color:var(--gold);">0 جنيه</span>
+        </div>
+        <button type="button" class="btn-gold" style="width:100%;" onclick="proceedCartToOrder()">إتمام الطلب الآن</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import { getFirestore, collection, getDocs, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCVWpYpvVQl3LK7a9iO4MKd39gOlv4TOq4",
+      authDomain: "lulu-fashion-c9212.firebaseapp.com",
+      projectId: "lulu-fashion-c9212",
+      storageBucket: "lulu-fashion-c9212.appspot.com",
+      messagingSenderId: "868027855676",
+      appId: "1:868027855676:web:b5c7fe99421ca875282439"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    let allProducts = [];
+    let activeCategory = "ALL";
+    let searchQuery = "";
+    let sortMode = "default";
+    let productsMapById = {};
+
+    const CART_KEY = "lulu_cart_2027";
+    function getCart() {
+      try { return JSON.parse(localStorage.getItem(CART_KEY) || "[]"); } catch { return []; }
+    }
+    function saveCart(items) {
+      localStorage.setItem(CART_KEY, JSON.stringify(items));
+      updateCartBadge();
+    }
+
+    function updateCartBadge() {
+      const cart = getCart();
+      const totalQty = cart.reduce((acc, it) => acc + (Number(it.qty) || 1), 0);
+      const totalMoney = cart.reduce((acc, it) => {
+        const num = parseFloat(String(it.price || "").replace(/[^\d.]/g, ""));
+        return acc + (isNaN(num) ? 0 : num * (Number(it.qty) || 1));
+      }, 0);
+      document.getElementById("navCartCount").textContent = totalQty;
+      document.getElementById("navCartTotal").textContent = `EGP ${totalMoney}`;
+    }
+
+    function isUnstocked(p) {
+      if (!p) return false;
+      if (p.trackStock === false) return true;
+      if (p.stock === null || p.stock === undefined || String(p.stock).trim() === "") return true;
+      return false;
+    }
+
+    function extractNumericPrice(p) {
+      if (isUnstocked(p)) return Number.POSITIVE_INFINITY;
+      const num = parseFloat(String(p.price || "").replace(/[^\d.]/g, ""));
+      return isNaN(num) ? Number.POSITIVE_INFINITY : num;
+    }
+
+    function getImages(p) {
+      if (Array.isArray(p.images) && p.images.length) return p.images.filter(Boolean);
+      if (p.image) return [p.image];
+      return ["logo.jpg"];
+    }
+
+    function renderStockStatus(p) {
+      if (isUnstocked(p)) {
+        return `<div class="product-stock-line"><span class="stock-bespoke">✦ تصميم مميز بناء علي طلب العميل</span></div>`;
+      }
+      const st = Number(p.stock || 0);
+      return st <= 0
+        ? `<div class="product-stock-line stock-out">غير متوفر</div>`
+        : `<div class="product-stock-line stock-available">متوفر</div>`;
+    }
+
+    function renderPriceElement(p) {
+      if (isUnstocked(p)) return "";
+      const txt = (p.price !== undefined && p.price !== null && String(p.price).trim() !== "")
+        ? String(p.price).trim()
+        : "حسب الاتفاق";
+      return `<span class="product-price">${txt}</span>`;
+    }
+
+    function getFilteredAndSorted() {
+      let arr = allProducts.filter((p) => {
+        const catOk = activeCategory === "ALL"
+          ? true
+          : activeCategory === "SPECIAL_BESPOKE"
+            ? isUnstocked(p)
+            : (p.category || "") === activeCategory;
+        if (!catOk) return false;
+        if (!searchQuery) return true;
+        const text = `${p.name || ""} ${p.category || ""} ${p.description || ""}`.toLowerCase();
+        return text.includes(searchQuery.toLowerCase());
+      });
+
+      if (sortMode === "price-asc") {
+        arr = [...arr].sort((a, b) => extractNumericPrice(a) - extractNumericPrice(b));
+      } else if (sortMode === "price-desc") {
+        arr = [...arr].sort((a, b) => {
+          const pa = extractNumericPrice(a);
+          const pb = extractNumericPrice(b);
+          if (!isFinite(pa) && !isFinite(pb)) return 0;
+          if (!isFinite(pa)) return 1;
+          if (!isFinite(pb)) return -1;
+          return pb - pa;
+        });
+      }
+      return arr;
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("productsGrid");
+      const list = getFilteredAndSorted();
+      document.getElementById("resultsCounter").textContent = `عدد المعروض: ${list.length}`;
+
+      if (!list.length) {
+        grid.innerHTML = `<div class="empty-state">لا توجد منتجات مطابقة لخيارات البحث أو التصفية.</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map((p) => {
+        const imgs = getImages(p);
+        const bespoke = isUnstocked(p);
+        const qp = new URLSearchParams({
+          product: p.name || "",
+          category: p.category || "",
+          price: bespoke ? "" : (p.price || "")
+        }).toString();
+
+        return `
+          <article class="product-card ${bespoke ? "bespoke-card" : ""}">
+            <div class="product-img-wrap">
+              ${bespoke ? `<span class="bespoke-ribbon">✦ تصميم خاص</span>` : ""}
+              ${imgs.length > 1 ? `<span class="product-multi-badge">${imgs.length} صور</span>` : ""}
+              <button type="button" class="quick-view-float-btn" onclick="openGalleryModal('${p.id}')">معاينة سريعة</button>
+              <img src="${imgs[0]}" alt="${(p.name || "").replace(/"/g, "&quot;")}" loading="lazy" onerror="this.src='logo.jpg'">
+            </div>
+            <div class="product-body">
+              <div>
+                <div class="product-cat">${p.category || "عام"}</div>
+                <h3 class="product-title">${p.name || "موديل"}</h3>
+                <p class="product-desc">${p.description || "خامة مميزة وتفاصيل أنيقة من لؤلؤ فاشون."}</p>
+                ${renderStockStatus(p)}
+              </div>
+              <div class="product-footer">
+                ${renderPriceElement(p)}
+                <div class="product-actions">
+                  <button type="button" class="btn-outline-gold" onclick="addProductToCart('${p.id}')">+ السلة</button>
+                  <a href="order.html?${qp}" class="btn-order-sm">اطلب الآن</a>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function applyDocs(docs) {
+      allProducts = [];
+      productsMapById = {};
+      docs.forEach((d) => {
+        const item = { id: d.id, ...d.data() };
+        allProducts.push(item);
+        productsMapById[d.id] = item;
+      });
+      renderProducts();
+    }
+
+    window.filterProducts = (cat, btnEl) => {
+      activeCategory = cat;
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      renderProducts();
+    };
+
+    window.onSearchChange = (v) => { searchQuery = v.trim(); renderProducts(); };
+    window.onSortChange = (v) => { sortMode = v; renderProducts(); };
+
+    window.openGalleryModal = (prodId) => {
+      const p = productsMapById[prodId];
+      if (!p) return;
+      const imgs = getImages(p);
+      const bespoke = isUnstocked(p);
+      document.getElementById("galleryModalTitle").textContent = p.name || "معاينة الصنف";
+      document.getElementById("galleryMainImg").src = imgs[0];
+      document.getElementById("galleryThumbs").innerHTML = imgs.map((src, idx) => `
+        <button type="button" class="gallery-thumb-btn ${idx === 0 ? "active" : ""}" onclick="switchGalleryImage('${src.replace(/'/g, "\\'")}', this)">
+          <img src="${src}" alt="صورة ${idx + 1}" onerror="this.src='logo.jpg'">
+        </button>
+      `).join("");
+
+      const qp = new URLSearchParams({ product: p.name || "", category: p.category || "", price: bespoke ? "" : (p.price || "") }).toString();
+      document.getElementById("galleryModalDetails").innerHTML = `
+        <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:10px;">${p.description || ""}</p>
+        ${renderStockStatus(p)}
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:14px; gap:10px; flex-wrap:wrap;">
+          ${renderPriceElement(p)}
+          <div style="display:flex; gap:8px; margin-inline-start:auto;">
+            <button type="button" class="btn-outline-gold" onclick="addProductToCart('${p.id}'); closeGalleryModal();">+ أضف للسلة</button>
+            <a href="order.html?${qp}" class="btn-order-sm">اطلب الآن</a>
+          </div>
+        </div>
+      `;
+      document.getElementById("galleryModal").classList.add("open");
+    };
+
+    window.switchGalleryImage = (src, btnEl) => {
+      document.getElementById("galleryMainImg").src = src;
+      document.querySelectorAll(".gallery-thumb-btn").forEach(b => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+    };
+    window.closeGalleryModal = () => document.getElementById("galleryModal").classList.remove("open");
+
+    window.addProductToCart = (prodId) => {
+      const p = productsMapById[prodId];
+      if (!p) return;
+      const bespoke = isUnstocked(p);
+      const cart = getCart();
+      const idx = cart.findIndex(x => x.id === prodId);
+      if (idx >= 0) {
+        cart[idx].qty = (Number(cart[idx].qty) || 1) + 1;
+      } else {
+        cart.push({ id: prodId, name: p.name || "منتج", category: p.category || "", price: bespoke ? "" : (p.price || ""), bespoke, qty: 1 });
+      }
+      saveCart(cart);
+      openCartDrawer();
+    };
+
+    window.removeCartItem = (idx) => {
+      const cart = getCart();
+      cart.splice(idx, 1);
+      saveCart(cart);
+      renderCartDrawer();
+    };
+
+    function renderCartDrawer() {
+      const cart = getCart();
+      const listEl = document.getElementById("cartItemsList");
+      if (!cart.length) {
+        listEl.innerHTML = `<div class="empty-state">سلة الطلبات فارغة حالياً.</div>`;
+        document.getElementById("drawerCartTotal").textContent = "0 جنيه";
+        return;
+      }
+      let total = 0;
+      listEl.innerHTML = cart.map((it, idx) => {
+        const num = parseFloat(String(it.price || "").replace(/[^\d.]/g, ""));
+        if (!isNaN(num)) total += num * (Number(it.qty) || 1);
+        const subText = it.bespoke ? "تصميم مميز بناء علي طلب العميل" : (it.price ? `${it.price} × ${it.qty}` : `الكمية: ${it.qty}`);
+        return `
+          <div class="cart-row">
+            <div>
+              <strong style="color:var(--gold-light); font-size:0.9rem;">${it.name}</strong>
+              <div style="font-size:0.78rem; color:var(--text-muted);">${subText}</div>
+            </div>
+            <button type="button" class="close-circle-btn" onclick="removeCartItem(${idx})">✕</button>
+          </div>
+        `;
+      }).join("");
+      document.getElementById("drawerCartTotal").textContent = `${total} جنيه`;
+    }
+
+    window.openCartDrawer = () => { renderCartDrawer(); document.getElementById("cartDrawerBackdrop").classList.add("open"); };
+    window.closeCartDrawer = () => document.getElementById("cartDrawerBackdrop").classList.remove("open");
+
+    window.proceedCartToOrder = () => {
+      const cart = getCart();
+      if (!cart.length) { window.location.href = "order.html"; return; }
+      const summary = cart.map(it => `${it.name} (×${it.qty})`).join(" + ");
+      const qp = new URLSearchParams({ product: summary, category: cart[0].category || "", fromCart: "1" }).toString();
+      window.location.href = `order.html?${qp}`;
+    };
+
+    updateCartBadge();
+    getDocs(collection(db, "products")).then(s => applyDocs(s.docs)).catch(console.error);
+    onSnapshot(collection(db, "products"), s => applyDocs(s.docs));
+  </script>
+</body>
+</html>

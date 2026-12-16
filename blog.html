@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>المدونة | Lulu Fashion — لؤلؤ فاشون 2027</title>
+  <link rel="manifest" href="manifest.json" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #062529;
+      --bg-darker: #04191c;
+      --bg-card: #0c3b41;
+      --gold: #d4af37;
+      --gold-light: #f7df79;
+      --text-light: #f3f7f7;
+      --text-muted: #9fb8bc;
+      --border-gold: rgba(212, 175, 55, 0.25);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+
+    body {
+      background: var(--bg-dark);
+      color: var(--text-light);
+      line-height: 1.7;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    nav.main-navbar {
+      background: rgba(4, 25, 28, 0.97);
+      border-bottom: 1px solid var(--border-gold);
+      padding: 12px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 150;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 1.2rem;
+    }
+
+    .nav-logo-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      background: #041c1f;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-logo-box img { width: 100%; height: 100%; object-fit: cover; }
+
+    .nav-menu { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .nav-item-link {
+      color: var(--text-light);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 6px 13px;
+      border-radius: 999px;
+      transition: all 0.2s;
+    }
+
+    .nav-item-link:hover, .nav-item-link.active-pill {
+      background: rgba(212, 175, 55, 0.16);
+      color: var(--gold);
+    }
+
+    .blog-hero {
+      padding: 44px 5% 28px;
+      text-align: center;
+      background: radial-gradient(circle at top right, rgba(20, 83, 45, 0.32), transparent 55%);
+    }
+
+    .blog-hero h1 { font-size: clamp(1.65rem, 3.5vw, 2.5rem); color: var(--gold); font-weight: 800; margin-bottom: 8px; }
+    .blog-hero p { color: var(--text-muted); max-width: 620px; margin: 0 auto; }
+
+    .blog-grid {
+      padding: 20px 5% 56px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 22px;
+      flex: 1;
+    }
+
+    .article-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 16px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .article-tag {
+      display: inline-block;
+      background: rgba(212, 175, 55, 0.14);
+      color: var(--gold-light);
+      border: 1px solid rgba(247, 223, 121, 0.35);
+      border-radius: 999px;
+      padding: 2px 12px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .article-card h2 { font-size: 1.15rem; color: var(--gold-light); font-weight: 800; margin-bottom: 8px; }
+    .article-card p { color: var(--text-muted); font-size: 0.92rem; }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #052023;
+      padding: 8px 18px;
+      border-radius: 22px;
+      font-weight: 800;
+      text-decoration: none;
+      display: inline-block;
+      font-size: 0.86rem;
+    }
+
+    footer {
+      background: var(--bg-darker);
+      border-top: 1px solid var(--border-gold);
+      text-align: center;
+      padding: 20px 5%;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+    }
+
+    footer span { color: var(--gold); font-weight: 700; }
+  </style>
+</head>
+<body>
+
+  <nav class="main-navbar">
+    <a href="index.html" class="nav-brand">
+      <span class="nav-logo-box"><img src="logo.jpg" alt="Lulu Fashion" onerror="this.style.display='none'"></span>
+      <span>Lulu Fashion</span>
+    </a>
+    <div class="nav-menu">
+      <a href="index.html" class="nav-item-link">الرئيسية</a>
+      <a href="shop.html" class="nav-item-link">المتجر</a>
+      <a href="index.html#about" class="nav-item-link">معلومات عنا</a>
+      <a href="index.html#contact" class="nav-item-link">اتصل بنا</a>
+      <a href="blog.html" class="nav-item-link active-pill">المدونة</a>
+      <a href="order.html" class="nav-item-link">اطلب الآن</a>
+    </div>
+  </nav>
+
+  <header class="blog-hero">
+    <h1>مدونة لؤلؤ فاشون — 2027</h1>
+    <p>إرشادات عملية لاختيار فساتين السواريه والتفصيل الخاص، وتنسيق ملابس الأطفال والكاجوال، والعناية بمفروشات المنزل.</p>
+  </header>
+
+  <main class="blog-grid">
+    <article class="article-card">
+      <div>
+        <span class="article-tag">فساتين سواريه وتفصيل خاص</span>
+        <h2>لماذا نفضل التفصيل المخصوص في فساتين السواريه؟</h2>
+        <p>
+          فستان السواريه قطعة واحدة مميزة تُنفّذ وفق مقاساتك الدقيقة وتفاصيل ذوقك، مما يضمن انسيابية القماش وراحة الحركة طوال المناسبة دون الحاجة لتعديلات عشوائية.
+        </p>
+      </div>
+      <div>
+        <a href="shop.html" class="btn-gold">استعرض التصميمات الخاصة</a>
+      </div>
+    </article>
+
+    <article class="article-card">
+      <div>
+        <span class="article-tag">ملابس أطفال وكاجوال</span>
+        <h2>كيف تختار خامات مريحة وعملية لإطلالات 2027؟</h2>
+        <p>
+          الجمع بين النعومة والتهوية الجيدة والقصّات العملية يجعل الملابس مناسبة للاستخدام اليومي وللأطفال مع الحفاظ على ثبات الشكل واللون بعد الغسيل.
+        </p>
+      </div>
+      <div>
+        <a href="shop.html" class="btn-gold">تصفح تشكيلة المتجر</a>
+      </div>
+    </article>
+
+    <article class="article-card">
+      <div>
+        <span class="article-tag">ملايات سرير</span>
+        <h2>نصائح للحفاظ على ألوان وملمس ملايات السرير</h2>
+        <p>
+          يُفضّل غسل المفروشات بدرجات حرارة معتدلة وتجنب المبيضات القوية والكي المباشر العالي، للحفاظ على نعومة القماش وبريق الألوان الموسمية.
+        </p>
+      </div>
+      <div>
+        <a href="order.html" class="btn-gold">اطلب الآن</a>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    جميع الحقوق محفوظة &copy; 2027 <span>Lulu Fashion — لؤلؤ فاشون</span>
+  </footer>
+
+</body>
+</html>
