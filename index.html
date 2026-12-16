@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لؤلؤ لتصميم الأزياء | Lulu Fashion 2027</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #f7f4ef;
+      --bg-surface: #ffffff;
+      --bg-dark: #11181c;
+      --primary: #0f3d3e;
+      --primary-hover: #175456;
+      --accent: #c59b27;
+      --accent-soft: #f5ecd2;
+      --text-dark: #182022;
+      --text-muted: #616d70;
+      --border: #e5dfd5;
+      --danger: #dc2626;
+      --success: #16a34a;
+      --shadow-sm: 0 4px 14px rgba(17, 24, 28, 0.06);
+      --shadow-md: 0 12px 30px rgba(17, 24, 28, 0.1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+    body { background: var(--bg-main); color: var(--text-dark); line-height: 1.65; overflow-x: hidden; }
+    a { text-decoration: none; color: inherit; }
+
+    /* Top Bar */
+    .top-strip {
+      background: var(--bg-dark);
+      color: #f3efe6;
+      font-size: 0.82rem;
+      padding: 7px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .top-strip span strong { color: var(--accent); }
+
+    /* Navbar */
+    header {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 12px 5%;
+    }
+    .nav-wrap {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; }
+    .brand-logo {
+      width: 46px; height: 46px; border-radius: 50%;
+      border: 2px solid var(--accent); overflow: hidden;
+      background: var(--primary); display: flex; align-items: center; justify-content: center;
+      color: #fff; font-weight: 900; flex-shrink: 0;
+    }
+    .brand-logo img { width: 100%; height: 100%; object-fit: cover; }
+    .brand-text h1 { font-size: 1.15rem; font-weight: 900; color: var(--primary); line-height: 1.2; }
+    .brand-text small { font-size: 0.76rem; color: var(--text-muted); font-weight: 600; }
+
+    .nav-menu { display: flex; align-items: center; gap: 18px; font-weight: 700; font-size: 0.92rem; }
+    .nav-menu a:hover { color: var(--accent); }
+
+    .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      border: none; border-radius: 999px; padding: 8px 16px;
+      font-weight: 800; font-size: 0.85rem; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px; transition: 0.2s;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-accent:hover { filter: brightness(1.06); }
+    .btn-outline { background: transparent; border: 1.5px solid var(--border); color: var(--text-dark); }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+
+    .cart-badge {
+      background: var(--accent); color: #fff;
+      border-radius: 999px; padding: 1px 7px; font-size: 0.75rem;
+    }
+
+    /* Hero */
+    .hero {
+      max-width: 1320px;
+      margin: 24px auto;
+      padding: 0 5%;
+    }
+    .hero-card {
+      background: linear-gradient(125deg, #0f3d3e 0%, #164e50 60%, #1e5f61 100%);
+      border-radius: 24px;
+      padding: 46px 40px;
+      color: #fff;
+      display: grid;
+      grid-template-columns: 1.3fr 0.9fr;
+      gap: 28px;
+      align-items: center;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+    @media (max-width: 860px) {
+      .hero-card { grid-template-columns: 1fr; padding: 32px 22px; }
+    }
+    .hero-tag {
+      display: inline-block;
+      background: rgba(197, 155, 39, 0.2);
+      border: 1px solid rgba(197, 155, 39, 0.55);
+      color: #f7df8b;
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    .hero h2 { font-size: 2.15rem; font-weight: 900; line-height: 1.3; margin-bottom: 12px; }
+    @media (max-width: 600px) { .hero h2 { font-size: 1.6rem; } }
+    .hero p { color: #d8e6e6; font-size: 0.98rem; margin-bottom: 22px; max-width: 560px; }
+    .hero-cta { display: flex; gap: 10px; flex-wrap: wrap; }
+    .hero-visual {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 20px;
+      padding: 22px;
+      text-align: center;
+    }
+    .hero-visual img {
+      width: 140px; height: 140px; border-radius: 50%;
+      object-fit: cover; border: 3px solid var(--accent);
+      margin-bottom: 12px;
+    }
+
+    /* Section */
+    .section { max-width: 1320px; margin: 38px auto; padding: 0 5%; }
+    .section-head {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 12px; margin-bottom: 18px;
+    }
+    .section-head h3 { font-size: 1.45rem; font-weight: 900; color: var(--primary); }
+
+    /* Filters */
+    .filter-pills { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 22px; }
+    .pill {
+      background: var(--bg-surface); border: 1.5px solid var(--border);
+      padding: 7px 16px; border-radius: 999px; font-weight: 700; font-size: 0.85rem;
+      cursor: pointer; transition: 0.2s;
+    }
+    .pill.active, .pill:hover {
+      background: var(--primary); color: #fff; border-color: var(--primary);
+    }
+
+    /* Products Grid */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 20px;
+    }
+    .product-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .product-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+    .prod-img-box {
+      position: relative;
+      height: 270px;
+      background: #eeeae2;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .prod-img-box img { width: 100%; height: 100%; object-fit: cover; transition: 0.3s; }
+    .product-card:hover .prod-img-box img { transform: scale(1.04); }
+    .prod-cat-tag {
+      position: absolute; top: 10px; right: 10px;
+      background: rgba(17, 24, 28, 0.82); color: #fff;
+      padding: 3px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 700;
+    }
+    .prod-bespoke-tag {
+      position: absolute; bottom: 10px; right: 10px; left: 10px;
+      background: rgba(197, 155, 39, 0.94); color: #fff;
+      padding: 4px 10px; border-radius: 8px; font-size: 0.76rem; font-weight: 800;
+      text-align: center;
+    }
+    .prod-body { padding: 16px; display: flex; flex-direction: column; flex: 1; gap: 8px; }
+    .prod-title { font-size: 1.05rem; font-weight: 800; color: var(--text-dark); }
+    .prod-desc { font-size: 0.84rem; color: var(--text-muted); flex: 1; }
+    .prod-meta {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 8px; border-top: 1px dashed var(--border);
+    }
+    .prod-price { font-weight: 900; color: var(--primary); font-size: 1.02rem; }
+    .prod-stock { font-size: 0.78rem; color: var(--text-muted); font-weight: 700; }
+    .prod-actions { display: flex; gap: 8px; margin-top: 6px; }
+    .prod-actions button, .prod-actions a { flex: 1; justify-content: center; text-align: center; }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none; position: fixed; inset: 0;
+      background: rgba(17, 24, 28, 0.72); z-index: 300;
+      align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: var(--bg-surface); border-radius: 20px;
+      max-width: 440px; width: 100%; padding: 24px;
+      box-shadow: var(--shadow-md); position: relative;
+      max-height: 90vh; overflow-y: auto;
+    }
+    .modal-close {
+      position: absolute; top: 14px; left: 14px;
+      width: 32px; height: 32px; border-radius: 50%;
+      border: 1px solid var(--border); background: var(--bg-main);
+      font-weight: 800; cursor: pointer;
+    }
+    .modal-tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+    .modal-tab {
+      flex: 1; padding: 8px; border-radius: 10px;
+      border: 1.5px solid var(--border); background: var(--bg-main);
+      font-weight: 800; cursor: pointer;
+    }
+    .modal-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 4px; }
+    .form-control {
+      width: 100%; padding: 10px 12px; border-radius: 10px;
+      border: 1.5px solid var(--border); font-size: 0.9rem; outline: none;
+    }
+    .form-control:focus { border-color: var(--primary); }
+
+    .msg-error { color: var(--danger); font-size: 0.84rem; margin-top: 8px; font-weight: 700; }
+    .msg-ok { color: var(--success); font-size: 0.84rem; margin-top: 8px; font-weight: 700; }
+
+    /* Order tracking cards inside modal */
+    .user-order-item {
+      border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px; margin-bottom: 10px; background: var(--bg-main);
+      font-size: 0.86rem;
+    }
+    .status-pill {
+      display: inline-block; padding: 2px 10px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--primary); font-weight: 800; font-size: 0.78rem;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--bg-dark); color: #d8e2e4;
+      padding: 34px 5%; margin-top: 50px;
+    }
+    .footer-inner {
+      max-width: 1320px; margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 16px;
+    }
+    .staff-links { display: flex; gap: 12px; font-size: 0.8rem; color: #9fb0b3; }
+    .staff-links a:hover { color: var(--accent); }
+  </style>
+</head>
+<body>
+
+  <div class="top-strip">
+    <span>✨ <strong>لؤلؤ لتصميم الأزياء (Lulu Fashion)</strong> — تفصيل خاص وتشكيلة 2027</span>
+    <span>📞 للطلب والاستفسار: <strong dir="ltr">01276577366</strong></span>
+  </div>
+
+  <header>
+    <div class="nav-wrap">
+      <a href="index.html" class="brand">
+        <div class="brand-logo">
+          <img src="logo.jpg" alt="Lulu Fashion" onerror="this.style.display='none';this.parentElement.textContent='LF'">
+        </div>
+        <div class="brand-text">
+          <h1>لؤلؤ لتصميم الأزياء</h1>
+          <small>Lulu Fashion — تفصيل وجاهز 2027</small>
+        </div>
+      </a>
+
+      <nav class="nav-menu">
+        <a href="index.html">الرئيسية</a>
+        <a href="#productsSection">التشكيلة</a>
+        <a href="order.html">اطلب الآن / تتبع طلبك</a>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- أزرار حساب العميل -->
+        <button id="openCustomerAuthBtn" class="btn btn-outline" onclick="openCustomerModal('login')">
+          👤 تسجيل دخول / حساب جديد
+        </button>
+
+        <div id="loggedCustomerBar" style="display:none; align-items:center; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-outline" onclick="openMyOrdersModal()">
+            📦 طلباتي (<span id="customerFirstName">عميلنا</span>)
+          </button>
+          <button class="btn btn-outline" onclick="customerLogout()">خروج</button>
+        </div>
+
+        <a href="order.html" class="btn btn-primary">
+          🛒 السلة <span id="navCartCount" class="cart-badge">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-card">
+      <div>
+        <span class="hero-tag">مجموعة 2027 • تفصيل حسب المقاس وجاهز</span>
+        <h2>أناقة تُفصَّل خصيصاً لكِ بأرقى الخامات</h2>
+        <p>
+          اكتشفي تشكيلة فساتين السواريه، ملابس الأطفال، الكاجوال، وملايات السرير القطنية.
+          سجّلي حسابك لحفظ عنوانك ومتابعة حالة طلبك لحظة بلحظة.
+        </p>
+        <div class="hero-cta">
+          <a href="#productsSection" class="btn btn-accent">تصفح المنتجات</a>
+          <a href="order.html" class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,0.4);">طلب تفصيل خاص</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="logo.jpg" alt="Lulu Fashion" onerror="this.style.display='none'">
+        <div style="font-weight:800;font-size:1.1rem;color:#f7df8b;">Lulu Fashion 2027</div>
+        <div style="font-size:0.86rem;color:#d8e6e6;margin-top:4px;">تنفيذ وتصميم حسب الطلب • شحن لجميع المحافظات</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="productsSection" class="section">
+    <div class="section-head">
+      <h3>أحدث التصميمات والمنتجات</h3>
+      <input type="text" id="homeSearchInput" class="form-control" style="max-width:280px;" placeholder="ابحث باسم الموديل أو الوصف..." />
+    </div>
+
+    <div class="filter-pills">
+      <button class="pill active" onclick="setCategoryFilter('ALL', this)">الكل</button>
+      <button class="pill" onclick="setCategoryFilter('فساتين سواريه', this)">فساتين سواريه</button>
+      <button class="pill" onclick="setCategoryFilter('ملابس أطفال', this)">ملابس أطفال</button>
+      <button class="pill" onclick="setCategoryFilter('تيشيرتات وبناطيل', this)">تيشيرتات وبناطيل</button>
+      <button class="pill" onclick="setCategoryFilter('ملايات سرير', this)">ملايات سرير</button>
+    </div>
+
+    <div id="productsGrid" class="products-grid">
+      <p style="color:var(--text-muted);">جاري تحميل التشكيلة...</p>
+    </div>
+  </section>
+
+  <!-- مودال تسجيل دخول / إنشاء حساب للعملاء -->
+  <div id="customerAuthModal" class="modal-backdrop" onclick="closeCustomerModal()">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeCustomerModal()">✕</button>
+      <h3 style="color:var(--primary);margin-bottom:12px;font-weight:900;">حساب العميل</h3>
+
+      <div class="modal-tabs">
+        <button id="tabLoginBtn" class="modal-tab active" onclick="switchAuthTab('login')">تسجيل الدخول</button>
+        <button id="tabRegisterBtn" class="modal-tab" onclick="switchAuthTab('register')">حساب جديد</button>
+      </div>
+
+      <!-- نموذج تسجيل الدخول -->
+      <form id="customerLoginForm">
+        <div class="form-group">
+          <label>البريد الإلكتروني</label>
+          <input type="email" id="custLoginEmail" class="form-control" required placeholder="name@example.com" />
+        </div>
+        <div class="form-group">
+          <label>كلمة المرور</label>
+          <input type="password" id="custLoginPass" class="form-control" required />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;padding:11px;">دخول</button>
+      </form>
+
+      <!-- نموذج إنشاء حساب جديد (يحفظ في قاعدة بيانات users) -->
+      <form id="customerRegisterForm" style="display:none;">
+        <div class="form-group">
+          <label>الاسم بالكامل *</label>
+          <input type="text" id="custRegName" class="form-control" required placeholder="مثال: سارة محمود" />
+        </div>
+        <div class="form-group">
+          <label>رقم الهاتف (واتساب) *</label>
+          <input type="tel" id="custRegPhone" class="form-control" required placeholder="010xxxxxxxx" />
+        </div>
+        <div class="form-group">
+          <label>المحافظة / المدينة *</label>
+          <input type="text" id="custRegCity" class="form-control" required placeholder="المنيا / القاهرة..." />
+        </div>
+        <div class="form-group">
+          <label>العنوان التفصيلي</label>
+          <input type="text" id="custRegAddress" class="form-control" placeholder="الشارع / رقم العمارة" />
+        </div>
+        <div class="form-group">
+          <label>البريد الإلكتروني *</label>
+          <input type="email" id="custRegEmail" class="form-control" required placeholder="name@example.com" />
+        </div>
+        <div class="form-group">
+          <label>كلمة المرور (6 أحرف على الأقل) *</label>
+          <input type="password" id="custRegPass" class="form-control" minlength="6" required />
+        </div>
+        <button type="submit" class="btn btn-accent" style="width:100%;justify-content:center;padding:11px;">إنشاء الحساب وحفظ بياناتي</button>
+      </form>
+
+      <div id="custAuthMsg" class="msg-error"></div>
+    </div>
+  </div>
+
+  <!-- مودال طلباتي (تتبع طلبات العميل المسجل) -->
+  <div id="myOrdersModal" class="modal-backdrop" onclick="closeMyOrdersModal()">
+    <div class="modal-box" style="max-width:560px;" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeMyOrdersModal()">✕</button>
+      <h3 style="color:var(--primary);margin-bottom:6px;font-weight:900;">طلباتي وحالة التنفيذ</h3>
+      <p style="font-size:0.84rem;color:var(--text-muted);margin-bottom:14px;">يتم تحديث حالة طلبك تلقائياً من الإدارة والمندوب.</p>
+      <div id="myOrdersListContainer">جاري تحميل طلباتك...</div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <strong style="color:var(--accent);">لؤلؤ لتصميم الأزياء — Lulu Fashion 2027</strong>
+        <div style="font-size:0.84rem;margin-top:4px;">📞 01276577366 | جميع الحقوق محفوظة</div>
+      </div>
+      <div class="staff-links">
+        <a href="sales-rep.html">بوابة المندوب</a>
+        <span>•</span>
+        <a href="admin-dashboard.html">إدارة المتجر</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      createUserWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      setDoc,
+      getDoc,
+      query,
+      where,
+      onSnapshot,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCVWpYpvVQl3LK7a9iO4MKd39gOlv4TOq4",
+      authDomain: "lulu-fashion-c9212.firebaseapp.com",
+      projectId: "lulu-fashion-c9212",
+      storageBucket: "lulu-fashion-c9212.appspot.com",
+      messagingSenderId: "868027855676",
+      appId: "1:868027855676:web:b5c7fe99421ca875282439"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const CART_KEY = "lulu_cart_2027";
+    let allProducts = [];
+    let activeCategory = "ALL";
+    let currentUser = null;
+    let currentUserProfile = null;
+    let unsubMyOrders = null;
+
+    function getCart() {
+      try { return JSON.parse(localStorage.getItem(CART_KEY) || "[]"); }
+      catch { return []; }
+    }
+    function saveCart(cart) {
+      localStorage.setItem(CART_KEY, JSON.stringify(cart));
+      updateCartBadge();
+    }
+    function updateCartBadge() {
+      const cart = getCart();
+      const count = cart.reduce((s, i) => s + (Number(i.qty) || 1), 0);
+      document.getElementById("navCartCount").textContent = count;
+    }
+    updateCartBadge();
+
+    function isProductUnstocked(p) {
+      if (!p) return false;
+      if (p.trackStock === false) return true;
+      if (p.stock === null || p.stock === undefined || p.stock === "") return true;
+      return false;
+    }
+
+    function parseNumericPrice(priceStr) {
+      const match = String(priceStr || "").replace(/,/g, "").match(/(\d+(\.\d+)?)/);
+      return match ? Number(match[1]) : 0;
+    }
+
+    window.addToCart = function(prodId) {
+      const p = allProducts.find(x => x.id === prodId);
+      if (!p) return;
+      const unstocked = isProductUnstocked(p);
+      const cart = getCart();
+      const existing = cart.find(i => i.id === prodId);
+      if (existing && !unstocked) {
+        existing.qty = (existing.qty || 1) + 1;
+      } else if (!existing) {
+        cart.push({
+          id: p.id,
+          name: p.name,
+          category: p.category || "",
+          priceText: unstocked ? "تصميم مميز بناء علي طلب العميل" : (p.price || "حسب الاتفاق"),
+          unitPrice: unstocked ? 0 : parseNumericPrice(p.price),
+          isBespoke: unstocked,
+          qty: 1,
+          image: p.image || (Array.isArray(p.images) && p.images[0]) || "logo.jpg"
+        });
+      }
+      saveCart(cart);
+      alert(`تمت إضافة "${p.name}" إلى السلة بنجاح.`);
+    };
+
+    window.setCategoryFilter = function(cat, btn) {
+      activeCategory = cat;
+      document.querySelectorAll(".pill").forEach(el => el.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      renderProducts();
+    };
+
+    document.getElementById("homeSearchInput").addEventListener("input", renderProducts);
+
+    function renderProducts() {
+      const grid = document.getElementById("productsGrid");
+      const term = (document.getElementById("homeSearchInput").value || "").trim().toLowerCase();
+
+      const filtered = allProducts.filter(p => {
+        if (activeCategory !== "ALL" && p.category !== activeCategory) return false;
+        if (!term) return true;
+        return `${p.name || ""} ${p.description || ""} ${p.category || ""}`.toLowerCase().includes(term);
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<p style="color:var(--text-muted);">لا توجد منتجات مطابقة حالياً.</p>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => {
+        const unstocked = isProductUnstocked(p);
+        const img = p.image || (Array.isArray(p.images) && p.images[0]) || "logo.jpg";
+        const stockNum = Number(p.stock ?? 0);
+        const outOfStock = !unstocked && stockNum <= 0;
+
+        return `
+          <article class="product-card">
+            <div class="prod-img-box" onclick="location.href='order.html?product=${encodeURIComponent(p.name || "")}'">
+              <img src="${img}" alt="${p.name || ""}" loading="lazy" onerror="this.src='logo.jpg'">
+              <span class="prod-cat-tag">${p.category || "أزياء"}</span>
+              ${unstocked ? `<span class="prod-bespoke-tag">تصميم مميز بناء علي طلب العميل</span>` : ""}
+            </div>
+            <div class="prod-body">
+              <h4 class="prod-title">${p.name || "-"}</h4>
+              <p class="prod-desc">${p.description || "تصميم راقٍ بخامات عالية الجودة من لؤلؤ فاشون."}</p>
+              <div class="prod-meta">
+                <span class="prod-price">${unstocked ? "سعر حسب التفصيل" : (p.price || "حسب الاتفاق")}</span>
+                <span class="prod-stock">${unstocked ? "تنفيذ بالطلب" : (outOfStock ? "نفدت الكمية" : `متاح: ${stockNum}`)}</span>
+              </div>
+              <div class="prod-actions">
+                <button
+                  class="btn btn-primary"
+                  ${outOfStock ? "disabled style='opacity:0.5;cursor:not-allowed;'" : ""}
+                  onclick="addToCart('${p.id}')"
+                >
+                  ${outOfStock ? "غير متاح" : "+ للسلة"}
+                </button>
+                <a href="order.html?product=${encodeURIComponent(p.name || "")}" class="btn btn-outline">اطلب الآن</a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    onSnapshot(collection(db, "products"), (snap) => {
+      allProducts = [];
+      snap.forEach(d => allProducts.push({ id: d.id, ...d.data() }));
+      renderProducts();
+    });
+
+    /* إدارة حسابات العملاء */
+    window.openCustomerModal = function(tab = "login") {
+      document.getElementById("custAuthMsg").textContent = "";
+      switchAuthTab(tab);
+      document.getElementById("customerAuthModal").classList.add("open");
+    };
+    window.closeCustomerModal = function() {
+      document.getElementById("customerAuthModal").classList.remove("open");
+    };
+    window.switchAuthTab = function(tab) {
+      const isLogin = tab === "login";
+      document.getElementById("tabLoginBtn").classList.toggle("active", isLogin);
+      document.getElementById("tabRegisterBtn").classList.toggle("active", !isLogin);
+      document.getElementById("customerLoginForm").style.display = isLogin ? "block" : "none";
+      document.getElementById("customerRegisterForm").style.display = isLogin ? "none" : "block";
+      document.getElementById("custAuthMsg").textContent = "";
+    };
+
+    document.getElementById("customerLoginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById("custAuthMsg");
+      msg.className = "msg-error";
+      msg.textContent = "";
+      try {
+        await signInWithEmailAndPassword(
+          auth,
+          document.getElementById("custLoginEmail").value.trim(),
+          document.getElementById("custLoginPass").value
+        );
+        closeCustomerModal();
+      } catch {
+        msg.textContent = "البريد الإلكتروني أو كلمة المرور غير صحيحة.";
+      }
+    });
+
+    document.getElementById("customerRegisterForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById("custAuthMsg");
+      msg.className = "msg-error";
+      msg.textContent = "جاري إنشاء حسابك...";
+
+      const name = document.getElementById("custRegName").value.trim();
+      const phone = document.getElementById("custRegPhone").value.trim();
+      const city = document.getElementById("custRegCity").value.trim();
+      const address = document.getElementById("custRegAddress").value.trim();
+      const email = document.getElementById("custRegEmail").value.trim();
+      const pass = document.getElementById("custRegPass").value;
+
+      try {
+        const cred = await createUserWithEmailAndPassword(auth, email, pass);
+        // حفظ بيانات العميل في قاعدة بيانات users
+        await setDoc(doc(db, "users", cred.user.uid), {
+          uid: cred.user.uid,
+          role: "customer",
+          name,
+          phone,
+          city,
+          address,
+          email,
+          createdAt: serverTimestamp()
+        });
+        closeCustomerModal();
+      } catch (err) {
+        console.error(err);
+        msg.textContent = err.code === "auth/email-already-in-use"
+          ? "هذا البريد مسجل بالفعل، جرّب تسجيل الدخول."
+          : "تعذر إنشاء الحساب، تأكد من البيانات وكلمة المرور (6 أحرف فأكثر).";
+      }
+    });
+
+    window.customerLogout = async function() {
+      await signOut(auth);
+    };
+
+    window.openMyOrdersModal = function() {
+      document.getElementById("myOrdersModal").classList.add("open");
+    };
+    window.closeMyOrdersModal = function() {
+      document.getElementById("myOrdersModal").classList.remove("open");
+    };
+
+    function listenCustomerOrders(uid) {
+      if (unsubMyOrders) unsubMyOrders();
+      const container = document.getElementById("myOrdersListContainer");
+      const q = query(collection(db, "orders"), where("userId", "==", uid));
+      unsubMyOrders = onSnapshot(q, (snap) => {
+        if (snap.empty) {
+          container.innerHTML = `<p style="color:var(--text-muted);">لا توجد طلبات مسجلة على حسابك حتى الآن.</p>`;
+          return;
+        }
+        const items = [];
+        snap.forEach(d => items.push({ id: d.id, ...d.data() }));
+        container.innerHTML = items.map(o => `
+          <div class="user-order-item">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <strong>رقم الطلب: #${o.id.slice(0, 8).toUpperCase()}</strong>
+              <span class="status-pill">${o.status || "جديد"}</span>
+            </div>
+            <div><strong>الأصناف:</strong> ${o.itemsSummary || o.productName || "-"}</div>
+            <div><strong>الإجمالي:</strong> ${o.totalAmount ? `${o.totalAmount} جنيه` : (o.price || "حسب الاتفاق")}</div>
+            ${o.repNote ? `<div style="color:var(--primary);margin-top:4px;"><strong>ملاحظة المتابعة:</strong> ${o.repNote}</div>` : ""}
+          </div>
+        `).join("");
+      });
+    }
+
+    onAuthStateChanged(auth, async (user) => {
+      currentUser = user;
+      const loginBtn = document.getElementById("openCustomerAuthBtn");
+      const loggedBar = document.getElementById("loggedCustomerBar");
+
+      if (user) {
+        loginBtn.style.display = "none";
+        loggedBar.style.display = "flex";
+        try {
+          const userSnap = await getDoc(doc(db, "users", user.uid));
+          if (userSnap.exists()) {
+            currentUserProfile = userSnap.data();
+            const firstName = (currentUserProfile.name || "عميلنا").split(" ")[0];
+            document.getElementById("customerFirstName").textContent = firstName;
+          }
+        } catch (e) { console.error(e); }
+        listenCustomerOrders(user.uid);
+      } else {
+        if (unsubMyOrders) { unsubMyOrders(); unsubMyOrders = null; }
+        currentUserProfile = null;
+        loginBtn.style.display = "inline-flex";
+        loggedBar.style.display = "none";
+      }
+    });
+  </script>
+</body>
+</html>
